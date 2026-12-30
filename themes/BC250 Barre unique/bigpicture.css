@@ -1,0 +1,93 @@
+/* PS5 Dashboard draws its own row (tabs, search, settings, power, avatar) under Steam's top bar, so its home would
+   show two bars and two avatars. On that home only (.psd-root is PS5 Dashboard's), Steam's bar loses
+   its black band and its avatar. Only class names that Steam updates do not change: FlexGrowUniversalSearch, avatarHolder. */
+.BasicUI:has(.psd-root) .FlexGrowUniversalSearch {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.BasicUI:has(.psd-root) .FlexGrowUniversalSearch > div:has(.avatarHolder) {
+  display: none !important;
+}
+/* The same home: Steam's universal search sits at the right of that bar, its magnifier just above PS5 Dashboard's own
+   search button (two magnifiers). PS5 Dashboard's button opens the same search. */
+.BasicUI:has(.psd-root) .FlexGrowUniversalSearch > div:has(> input) {
+  display: none !important;
+}
+/* On that home Steam's bar also shows its status icons (Decky Toolkit, notifications, Internet) and its clock on a line of their own, above PS5
+   Dashboard's search, settings, power and avatar. The icons go (notifications and Internet stay in the Quick Access
+   menu and Steam's settings); the clock joins PS5 Dashboard's row, left of its search button, at the same height
+   (PS5 Dashboard: top 4.5vh, right 4vw, four 4.86vh buttons 1.6vh apart). Icons are told from the clock by their svg. */
+.BasicUI:has(.psd-root) .FlexGrowUniversalSearch > div:has(svg) {
+  display: none !important;
+}
+.BasicUI:has(.psd-root) .FlexGrowUniversalSearch > div:not(:has(svg)):not(:has(> input)) {
+  position: fixed !important;
+  top: 4.5vh !important;
+  right: calc(4vw + 4 * 4.86vh + 4 * 1.6vh) !important;
+  height: 4.86vh !important;
+  display: flex !important;
+  align-items: center !important;
+  font-size: 2.4vh !important;
+  font-weight: 500 !important;
+  padding: 0 !important;
+}
+/* PS5 Dashboard's tiles are square, but Steam's game art is a portrait cover (600x900, or 3:4 for SteamGridDB's): every
+   cover would lose its top and bottom, titles and logos cut. Tiles take the cover's 2:3 shape at the
+   same height. On the home row the slot width is redefined on the row itself: PS5 Dashboard slides the row by
+   index x (slot + gap) without measuring, so the selected tile still lands at the left edge. */
+/* PS5 Dashboard's 12vh slot and 18vh selected tile, once in 2:3, are 68 x 101 px at 1080p. The home row takes 16vh and 24vh (one class more than
+   PS5 Dashboard's own .psd-home-row rule, injected after this theme). */
+.psd-root .psd-home-row {
+  --psd-slot: 16vh;
+  --psd-big: 24vh;
+  --bc250-slot-h: var(--psd-slot);
+  --bc250-big-h: var(--psd-big);
+}
+.psd-home-row .psd-row-anchor {
+  --psd-slot: calc(var(--bc250-slot-h) * 2 / 3);
+  --bc250-big-w: calc(var(--bc250-big-h) * 2 / 3);
+}
+.psd-home-row .psd-tile-home {
+  height: var(--bc250-slot-h) !important;
+}
+.psd-home-row .psd-tile-home .psd-tile-box {
+  width: var(--bc250-big-w) !important;
+}
+.psd-home-row .psd-tile-home .psd-tile-name {
+  left: calc(var(--bc250-big-w) + var(--psd-gap)) !important;
+  top: calc(var(--bc250-slot-h) + 1.4vh) !important;
+}
+.psd-home-row .psd-tile-home.psd-selected ~ .psd-tile-home {
+  transform: translate3d(calc(var(--bc250-big-w) - var(--psd-slot)), 0, 0) !important;
+}
+/* Lower rows (Favorites, Installed, Shortcuts) and the Game Library grid. */
+.psd-tile-small:not(.psd-tile-home):not(.psd-tile-accent):not(.psd-tile-action) {
+  width: calc(17vh * 2 / 3) !important;
+}
+.psd-tile-normal:not(.psd-tile-home):not(.psd-tile-accent):not(.psd-tile-action) {
+  width: calc(22vh * 2 / 3) !important;
+}
+.psd-grid {
+  grid-template-columns: repeat(auto-fill, calc(17vh * 2 / 3)) !important;
+}
+/* Non-Steam Badges injects its stylesheet into Steam's shared context and copies it into the Big Picture window only
+   when that window is created. After Steam's JavaScript context restarts (a plugin reload, for instance), the window
+   keeps running without it: the badge falls into the page, 68 px high, and pushes « Jouer » under
+   the bottom legend. The layout rules it needs are kept here, since CSS Loader injects into that window every time. */
+[class*="Badge-module_detailsBadge__"] {
+  position: absolute; display: flex; z-index: 0; box-sizing: border-box; padding: 5px; padding-bottom: 0;
+  border-radius: 5px; color: white; pointer-events: none;
+}
+[class*="Badge-module_detailsBadge__"][class*="Badge-module_details-top-right__"] { top: 55px; right: 20px; align-items: center; }
+[class*="Badge-module_detailsBadge__"][class*="Badge-module_details-top-left__"] { flex-direction: row; gap: 5px; top: 45px; left: 20px; }
+/* PlayStation glyphs where Button Prompts Galore (2023) does not reach — Steam's coloured face
+   buttons and the Xbox bumpers and triggers of the home's legend. Face buttons follow Button Prompts Galore's own variables
+   (Steam's glyph again when that theme is off); bumpers and triggers take Steam's own PS5 glyphs. */
+img[src="/steaminputglyphs/shared_color_button_a.svg"] { content: var(--zbpg-face-dn, url("/steaminputglyphs/shared_color_button_a.svg")); }
+img[src="/steaminputglyphs/shared_color_button_b.svg"] { content: var(--zbpg-face-rt, url("/steaminputglyphs/shared_color_button_b.svg")); }
+img[src="/steaminputglyphs/shared_color_button_x.svg"] { content: var(--zbpg-face-lf, url("/steaminputglyphs/shared_color_button_x.svg")); }
+img[src="/steaminputglyphs/shared_color_button_y.svg"] { content: var(--zbpg-face-up, url("/steaminputglyphs/shared_color_button_y.svg")); }
+img[src="/steaminputglyphs/xbox_lb.svg"] { content: url("/steaminputglyphs/ps5_l1.svg"); }
+img[src="/steaminputglyphs/xbox_rb.svg"] { content: url("/steaminputglyphs/ps5_r1.svg"); }
+img[src="/steaminputglyphs/xbox_lt.svg"] { content: url("/steaminputglyphs/ps5_l2.svg"); }
+img[src="/steaminputglyphs/xbox_rt.svg"] { content: url("/steaminputglyphs/ps5_r2.svg"); }

@@ -1,0 +1,40 @@
+/* BC250 Nova 3.1.0 — nova-qam-radios.css.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* BC250 Nova — option « Masquer Wi-Fi, Bluetooth et mode avion » (off by default): a machine with Ethernet only still gets
+   « Mode avion », « Wifi » and « Bluetooth » in Quick Settings, with « Ajouter un appareil » under it; airplane mode
+   would only cut the network.
+   The rows are found by the outline of their icon (the start of its SVG path), which does not depend on Steam's
+   language: airplane, Wi-Fi waves, Bluetooth rune. The rows Steam indents under
+   Wi-Fi or Bluetooth (networks, devices, « Ajouter un appareil ») go with them, up to six, and so do the separators
+   that framed the group. If Steam changes an icon, its row simply shows again.
+   Hidden rows are no longer reachable with the D-pad: CSS Loader's navigation patch (REQUIRE_NAV_PATCH) skips them,
+   as it does for QAM Hide Tabs. */
+
+/* The three rows. */
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M12 10L10 4H14L20 10H12Z"], path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) {
+  display: none !important;
+}
+
+/* The rows indented under Wi-Fi or Bluetooth. */
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]),
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]),
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]),
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]),
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]),
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) {
+  display: none !important;
+}
+
+/* The separator that follows a hidden row: here, the one between Wi-Fi and Bluetooth, and the one after « Ajouter un
+   appareil ». (A :has() cannot hold another :has(), so a separator is found by the row before it.) */
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M12 10L10 4H14L20 10H12Z"], path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + .PZj-hOZa3Q8-,
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + .PZj-hOZa3Q8-,
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + .PZj-hOZa3Q8-,
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + .PZj-hOZa3Q8-,
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + .PZj-hOZa3Q8-,
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + .PZj-hOZa3Q8-,
+:root .n-PUfsImslU-.tab_Settings ._9JrFoR36S-s-:has(path[d^="M3.55554 28.422"], path[d^="M29.41 11L16.81 2H14V13.68"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + ._9JrFoR36S-s-:has(> [style*="--indent-level: 1"]) + .PZj-hOZa3Q8- {
+  display: none !important;
+}

@@ -1,0 +1,15 @@
+/* BC250 Nova 3.1.0 — nova-playstation-glyphs.css. */
+
+/* BC250 Nova — « Pictogrammes » option, value « PlayStation » (theme.json, patches). Injected on its own, only when
+   that value is chosen; with « Steam » (the default) Steam's glyphs stay as they are.
+   PlayStation glyphs where Button Prompts Galore (2023) does not reach — Steam's coloured face
+   buttons and the Xbox bumpers and triggers of the bottom legend. Face buttons follow Button Prompts Galore's own
+   variables (Steam's glyph again when that theme is off); bumpers and triggers take Steam's own PS5 glyphs. */
+img[src="/steaminputglyphs/shared_color_button_a.svg"] { content: var(--zbpg-face-dn, url("/steaminputglyphs/shared_color_button_a.svg")); }
+img[src="/steaminputglyphs/shared_color_button_b.svg"] { content: var(--zbpg-face-rt, url("/steaminputglyphs/shared_color_button_b.svg")); }
+img[src="/steaminputglyphs/shared_color_button_x.svg"] { content: var(--zbpg-face-lf, url("/steaminputglyphs/shared_color_button_x.svg")); }
+img[src="/steaminputglyphs/shared_color_button_y.svg"] { content: var(--zbpg-face-up, url("/steaminputglyphs/shared_color_button_y.svg")); }
+img[src="/steaminputglyphs/xbox_lb.svg"] { content: url("/steaminputglyphs/ps5_l1.svg"); }
+img[src="/steaminputglyphs/xbox_rb.svg"] { content: url("/steaminputglyphs/ps5_r1.svg"); }
+img[src="/steaminputglyphs/xbox_lt.svg"] { content: url("/steaminputglyphs/ps5_l2.svg"); }
+img[src="/steaminputglyphs/xbox_rt.svg"] { content: url("/steaminputglyphs/ps5_r2.svg"); }

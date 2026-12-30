@@ -1,0 +1,35 @@
+/* BC250 Nova 3.1.0 — nova-qam-translucent.css.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* BC250 Nova — option « Menu translucide » (off by default): the quick access menu lets what is under it show
+   through.
+   The menu is a window of its own, which gamescope lays over the game; its page is transparent and only two surfaces
+   are painted, the panel (quickaccessmenu_PanelOuterNav) and the tab rail (quickaccessmenu_Tabs), both in
+   Nova's solid ink (nova-qam.css). This option paints them in ink at 82 %: the game, or the page of Steam, shows
+   through at 18 %, enough to see that it is there, not enough to read it.
+   No blur in this window: a backdrop-filter on the panel and the rail, injected in the menu's window, changes nothing on
+   screen, on the home as over a game — it only sees the menu window's own transparent page, never the Steam page nor the
+   game, which gamescope composes apart. The blur behind the menu comes from Steam's own glass in the Big Picture
+   window, the option's second file (nova-qam-glass.css); over a game Steam draws no glass.
+   No animation, no new colour: the ink is --nova-ink, mixed with transparency.
+   The panel's head stays solid: at 82 % the round buttons of the home's top bar (Settings, « … », power) would show
+   through behind the panel's title and read as buttons of the menu. The panel's ground keeps its 82 %, and an image of
+   solid ink lies over it from the top to 64 px (the title is 34 px, the home's buttons end near 60 px), then fades out by
+   112 px: no edge, so no band; below, the 82 % as before.
+   « html:root » outweighs nova-qam.css's « :root » whatever order CSS Loader injects the files in.
+   Text stays readable on the worst ground, a white game behind the menu. */
+
+html:root .rh1qtZZfYpM- {
+  background: color-mix(in srgb, var(--cx-ink) 82%, transparent) !important;
+  background-image: linear-gradient(to bottom, var(--cx-ink) 0, var(--cx-ink) 64px, transparent 112px) !important;
+}
+html:root .l4IWPS38dy4- {
+  background: color-mix(in srgb, var(--cx-ink) 82%, transparent) !important;
+}
+/* The panel's title sits on the panel: Nova paints it in solid ink with an ink glow that blends it into the panel
+   (nova-qam.css). Over a translucent panel it would draw a darker band; it takes the panel's ground instead. */
+html:root .ldDpFgRYF7Q- {
+  background: transparent !important;
+  box-shadow: none !important;
+}

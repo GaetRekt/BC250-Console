@@ -1,0 +1,13 @@
+{
+  "name": "BC250 Barre unique",
+  "display_name": "BC250 · une seule barre sur l'accueil",
+  "version": "v1.3",
+  "author": "Maritime2890",
+  "description": "Avec PS5 Dashboard : sur son accueil, la barre de Steam perd son fond noir, son avatar et sa recherche, que la rangée de PS5 Dashboard affiche déjà ; ses tuiles prennent la forme 2:3 des jaquettes de Steam, qui ne sont plus coupées. Remet aussi à sa place le badge de Non-Steam Badges et donne aux pictogrammes colorés et aux gâchettes de l'accueil leur forme PlayStation (avec Button Prompts Galore).",
+  "manifest_version": 9,
+  "inject": {
+    "bigpicture.css": [
+      "bigpicture"
+    ]
+  }
+}

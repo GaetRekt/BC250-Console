@@ -1,0 +1,29 @@
+/* BC250 Nova 3.1.0 — nova-toast-style-plain.css.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* BC250 Nova — option « Style des notifications », value « Sobre » (theme.json, patches). Injected on its own, only
+   when that value is chosen, into the toasts window and Big Picture. The bubble's surface, text only: no application logo, no
+   avatar, no pictogram before the title, no controller drawing (Steam's toasts and the plugins' toasts of Decky, whose
+   logo sits in StandardLogoDimensions). Only the toasts on screen are concerned, not the list of the Notifications
+   panel. Achievement Customizer's toast keeps the achievement's picture: it is what the toast says, not an application
+   icon. */
+.bEkR8GP-ayA- .kg8VJS07NZk- .BXKoUPp7c7k-,
+.bEkR8GP-ayA- .kg8VJS07NZk- .EMODpr0Dv34-,
+.bEkR8GP-ayA- .kg8VJS07NZk- .VUZgk2EqYFc-,
+.bEkR8GP-ayA- .kg8VJS07NZk- .f0Hsd0awDV4-,
+.bEkR8GP-ayA- .kg8VJS07NZk- .q9vQBNOskjU-,
+.bEkR8GP-ayA- .LXH2DSBg9Y4-,
+.bEkR8GP-ayA- .xtE8KTSnKUA-,
+.bEkR8GP-ayA- .kal6cxIxT80-,
+.bEkR8GP-ayA- .DBZ71dmOhCs-,
+.bEkR8GP-ayA- .eDelcuEk4N4- {
+  display: none;
+}
+.bEkR8GP-ayA- .bxZ7ODc70ns-,
+.bEkR8GP-ayA- ._3m0BMUyk-6o-,
+.bEkR8GP-ayA- ._5LGa8rKPxQA- { display: none; }
+/* Without its picture, the text has the same margin on both sides. */
+.bEkR8GP-ayA- .kg8VJS07NZk- .vjeKRorxqWY- { margin-left: 20px; margin-right: 20px; }
+.bEkR8GP-ayA- > .zSXWjqCEvAc-,
+.bEkR8GP-ayA- > .icl8saCuPRw- { padding-left: 20px; }

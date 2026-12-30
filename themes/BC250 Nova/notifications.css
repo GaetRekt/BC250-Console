@@ -1,0 +1,325 @@
+/* BC250 Nova 3.1.0 — notifications.css: notification toasts.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* ---------- Tokens: colours, sizes, spaces, motion ---------- */
+/* ==========================================================================================================
+   BC250 Nova — a console look for Steam's Big Picture mode. A graphite ink, one hue per place (the palette « Escales »
+   by default, four others as options), no glow; Fira Sans where it is installed. Every motion stays a transform or an
+   opacity change; no blur, no endless animation.
+
+   Colours: one table for the theme and the console's plugins (cx-palettes.json, exported from the plugins' shared
+   palettes.ts). The colour tokens below (--cx-*) are the default palette's, written in by the build; the option
+   « Palette » lays another palette's over them (nova-palette-*.css, :root three times), and a console plugin that keeps
+   the player's look lays it over both (its tag, :root four times). Nova's own names (--nova-*) are drawn from the --cx-*
+   tokens, so that whichever of the three is in force, the theme follows it.
+   ========================================================================================================== */
+:root:root {
+  /* The palette « Escales » (Waypoints), the default: generated from cx-palettes.json. */
+  --cx-ink: #0d0c0a;
+  --cx-raised: #1b1917;
+  --cx-surface: rgba(238,235,228,0.06);
+  --cx-surface-focus: #312619;
+  --cx-line: rgba(238,235,228,0.1);
+  --cx-text: #eeebe4;
+  --cx-dim: #b4b1aa;
+  --cx-accent: #edb067;
+  --cx-on-accent: #0d0c0a;
+  --cx-place: #edb067;
+  --cx-ok: #7ccd8e;
+  --cx-warn: #efd369;
+  --cx-error: #ed756e;
+  --cx-live: #d33a3c;
+  --cx-on-live: #ffffff;
+  --cx-ring: 0 0 0 3px #0d0c0a, 0 0 0 5px #edb067;
+  --cx-ring-art: 0 0 0 3px #0d0c0a, 0 0 0 5px #eeebe4;
+
+  --cx-radius: 14px;
+  --cx-radius-sm: 10px;
+  /* Text of a full-screen page, at Steam's 844 lines (a 1080p output): never under 16 px. Times --cx-text-scale, the
+     « Taille du texte » a companion plugin may set (1, 1.15 or 1.3; never under 1). */
+  --cx-fs-meta: 16px;
+  --cx-fs-body: 18px;
+  --cx-fs-title: 22px;
+  --cx-fs-h1: 32px;
+  --cx-text-scale: 1;
+  /* One scale of spaces, times --cx-density (1, or 0.85 when « Densité » is « Compacte » in a plugin's Appearance). */
+  --cx-space-xs: 4px;
+  --cx-space-s: 8px;
+  --cx-space-m: 12px;
+  --cx-space-l: 16px;
+  --cx-space-xl: 24px;
+  --cx-space-xxl: 32px;
+  --cx-space-page: 48px;
+  --cx-density: 1;
+  /* Motion: only transform and opacity move, for these durations times --cx-motion (1, or 0 under « Animations
+     réduites »): calc(var(--cx-dur-base) * var(--cx-motion)). */
+  --cx-dur-fast: 120ms;
+  --cx-dur-base: 220ms;
+  --cx-dur-slow: 360ms;
+  --cx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cx-motion: 1;
+  /* The widest line of running text: 60 to 65 characters. */
+  --cx-measure: 62ch;
+
+  /* Nova's own names, drawn from the tokens above. --nova-accent is what has the focus; the ring has no glow, and
+     --nova-glow stays a transparent shadow so that a list « ring, glow » remains a valid box-shadow. */
+  --nova-ink: var(--cx-ink);
+  --nova-ink-2: var(--cx-raised);
+  --nova-glass: color-mix(in srgb, var(--cx-ink) 74%, transparent);
+  --nova-glass-hi: color-mix(in srgb, var(--cx-raised) 94%, transparent);
+  --nova-line: var(--cx-line);
+  --nova-text: var(--cx-text);
+  --nova-dim: var(--cx-dim);
+  --nova-accent: var(--cx-accent);
+  --nova-on-accent: var(--cx-on-accent);
+  --nova-accent-soft: color-mix(in srgb, var(--nova-accent) 18%, transparent);
+  --nova-accent-light: color-mix(in srgb, var(--nova-accent) 55%, var(--cx-text));
+  --nova-sun: var(--cx-warn);
+  --nova-ring: 0 0 0 0.36vh var(--nova-accent);
+  --nova-glow: 0 0 0 transparent;
+  --nova-veil: color-mix(in srgb, var(--cx-ink) 72%, transparent);
+
+  /* Older names some companion plugins still read: the same colours. */
+  --nova-mint: var(--nova-accent);
+  --nova-mint-ink: var(--nova-on-accent);
+  --nova-mint-soft: var(--nova-accent-soft);
+  --nova-mint-light: var(--nova-accent-light);
+  --gamedeck-accent: var(--nova-accent);
+  --gamedeck-on-accent: var(--nova-on-accent);
+  --gamedeck-background: var(--cx-raised);
+}
+
+/* ---------- Notification toasts ---------- */
+/* BC250 Nova — notification toasts, taken over from « Console Notification » (Leozito, Machine Ready TV, v1.0) and
+   drawn as a bubble of the console: the palette's raised surface, one picture at the left, a title and up to two lines,
+   the same 12 px around the picture at the left, the top and the bottom. Injected into the toasts window (composed by
+   gamescope over the game) and into Big Picture. Over a game: no shadow, no blur, nothing endless.
+
+   Where the toasts go. The toasts window (« notificationtoasts_uid2 ») is a BrowserView of Steam's main window: each
+   time a toast shows, Steam sets its bounds to the getBoundingClientRect() of the placeholder
+   gamepadtoasts_GamepadToastPlaceholder in the Big Picture window. Placed by this file in Big Picture, the window
+   follows anywhere on the screen; inside it, the toast is placed by the same file in the toasts window.
+   The options of theme.json (« Position des notifications », « Taille des notifications », « Style des
+   notifications ») each inject a small file that only changes the variables below; these values are the defaults
+   (top centre, normal size, the palette's surface).
+
+   The window and the bubble. The toasts window is transparent in Steam's current client (what the bubble does
+   not cover shows the page behind). The window is as large as the largest toast; the bubble is only as wide as its
+   words, at the window's chosen edge, so that a short notice is a short bubble and not a bar with an empty dark half.
+   Steam keeps the last picture of the window and shows it again for an instant when the next toast comes: the bubble
+   fades out before Steam hides the window (it waits 0.6 s after --toast-duration), so that this picture is an empty
+   one, never the notice before. */
+:root {
+  --cn-toast-bg: var(--cx-raised);
+  --cn-toast-line: var(--cx-line);
+  --cn-toast-line-width: 1px;
+  --cn-toast-radius: 20px;
+  --cn-toast-scale: 1.25;
+  --cn-icon-color: var(--cx-accent);
+  --cn-title-color: var(--cx-text);
+  --cn-subtitle-color: var(--cx-dim);
+
+  /* The largest toast before scaling: the toasts window is this, times --cn-toast-scale. */
+  --nova-toast-w: 400px;
+  --nova-toast-h: 72px;
+  /* The toasts window on the screen (Big Picture's placeholder): top centre, under the top bar. */
+  --nova-toast-top: 45px;
+  --nova-toast-bottom: auto;
+  --nova-toast-left: 50%;
+  --nova-toast-right: auto;
+  --nova-toast-shift: -50%;
+  /* The bubble in that window: centred at the top, comes in from just above. */
+  --nova-toast-justify: center;
+  --nova-toast-align: flex-start;
+  --nova-toast-from: -8px;
+}
+
+/* The placeholder, in Big Picture: it gives the toasts window its place and size. Three times the class and !important:
+   Steam's own position classes (PositionTop, PositionLeft, InGame: two classes) and Achievement Customizer's rules
+   (padding, height and bottom with !important, on two classes) must not move it any more. The inline display:none
+   Steam writes while no toast shows keeps its effect: display is not forced. */
+.k6iWTEEifb0-.k6iWTEEifb0-.k6iWTEEifb0- {
+  top: var(--nova-toast-top) !important;
+  bottom: var(--nova-toast-bottom) !important;
+  left: var(--nova-toast-left) !important;
+  right: var(--nova-toast-right) !important;
+  width: calc(var(--nova-toast-w) * var(--cn-toast-scale, 1)) !important;
+  height: calc(var(--nova-toast-h) * var(--cn-toast-scale, 1)) !important;
+  margin: 0 !important; padding: 0 !important;
+  box-sizing: border-box;
+  pointer-events: none; overflow: visible;
+  transform: translateX(var(--nova-toast-shift));
+}
+
+/* The toasts window: nothing painted, the bubble at the chosen edge, everything scaled from the top left corner. */
+.bEkR8GP-ayA-.bEkR8GP-ayA- {
+  position: absolute; top: 0; left: 0; right: auto; bottom: auto;
+  width: calc(100% / var(--cn-toast-scale, 1)); height: calc(100% / var(--cn-toast-scale, 1));
+  display: flex; justify-content: var(--nova-toast-justify); align-items: var(--nova-toast-align);
+  pointer-events: auto;
+  background: transparent;
+  transform: scale(var(--cn-toast-scale, 1));
+  transform-origin: top left;
+}
+/* One toast: as wide as its words, never wider than the window. It comes in and goes out once, by opacity and transform;
+   both last 0 s under « Animations réduites », and it still ends invisible. */
+.bEkR8GP-ayA- > * {
+  flex: 0 1 auto; min-width: 0; max-width: 100%;
+  display: flex;
+  animation: nova-toast-in calc(var(--cx-dur-base, 220ms) * var(--cx-motion, 1)) var(--cx-ease, ease-out) 0s backwards,
+             nova-toast-out calc(160ms * var(--cx-motion, 1)) ease-in var(--toast-duration, 3600s) forwards;
+}
+/* A toast that lasts until something is settled (Steam writes these two classes itself): it stays, then it goes. */
+.bEkR8GP-ayA- > .-KkGSMiwjDU- {
+  animation: nova-toast-in calc(var(--cx-dur-base, 220ms) * var(--cx-motion, 1)) var(--cx-ease, ease-out) 0s backwards;
+}
+.bEkR8GP-ayA- > ._4nSwaVAZ5wg- {
+  animation: nova-toast-out calc(160ms * var(--cx-motion, 1)) ease-in 0s forwards;
+}
+@keyframes nova-toast-in { from { opacity: 0; transform: translateY(var(--nova-toast-from, -8px)); } }
+@keyframes nova-toast-out { to { opacity: 0; } }
+
+/* The bubble. Its outline is drawn over the content (::after, no event): an inset shadow of the bubble would be painted
+   under what it holds, and the opaque square a Decky plugin paints behind its icon would cover it. Steam's own notices of
+   one word — a low battery, a low disk: another markup, a yellow or red bar in capitals — are the same bubble, the state
+   told by the colour of the picture and of the number. */
+.kg8VJS07NZk-,
+.bEkR8GP-ayA- > .zSXWjqCEvAc-,
+.bEkR8GP-ayA- > .icl8saCuPRw- {
+  position: relative;
+  background: var(--cn-toast-bg);
+  box-shadow: none;
+  border-radius: var(--cn-toast-radius);
+  width: auto; min-width: 0; max-width: 100%;
+  height: auto; min-height: 64px;
+  display: flex; align-items: center;
+  overflow: hidden; box-sizing: border-box;
+}
+.kg8VJS07NZk-._5OrWG-2Mx14- { height: auto; max-height: none; }
+.kg8VJS07NZk-::after,
+.bEkR8GP-ayA- > .zSXWjqCEvAc-::after,
+.bEkR8GP-ayA- > .icl8saCuPRw-::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 var(--cn-toast-line-width) var(--cn-toast-line);
+}
+/* A friend who calls: Steam's green gradient and its blue count, in the bubble's surface and the accent. */
+.kg8VJS07NZk-.CJ2DTcZBMLE- { background: var(--cn-toast-bg); border-inline-start: 0; }
+.kg8VJS07NZk- .O5LRQhy5ssE- { background-color: var(--cx-accent); color: var(--cx-on-accent); }
+
+/* The picture, 40 px, 12 px from the edge, the top and the bottom of the bubble: a friend's, a game's, a controller, Steam's
+   mark (ShortLogoDimensions), or a plugin's logo (Decky: StandardLogoDimensions, 44 × 44 by Steam), whatever the plugin
+   paints behind its icon. A friend's is round, its state a dot on its edge instead of a bar as tall as the toast. */
+.bEkR8GP-ayA- .kg8VJS07NZk- > .BXKoUPp7c7k-,
+.bEkR8GP-ayA- .kg8VJS07NZk- > .EMODpr0Dv34- {
+  width: 40px; height: 40px; flex: none; align-self: center;
+  margin: 0 0 0 12px; box-sizing: border-box; border-radius: 10px; overflow: hidden;
+}
+.bEkR8GP-ayA- .kg8VJS07NZk- > .BXKoUPp7c7k-:has(+ .f0Hsd0awDV4-) { border-radius: 50%; }
+.bEkR8GP-ayA- .kg8VJS07NZk- > .f0Hsd0awDV4- {
+  box-sizing: content-box; width: 10px; height: 10px; flex: none; align-self: center;
+  margin: 28px 0 0 -12px; border: 2px solid var(--cx-raised); border-radius: 50%; background-clip: padding-box;
+  -webkit-mask: none; mask: none;
+}
+/* No picture at all: no hole in its place. */
+.bEkR8GP-ayA- .kg8VJS07NZk- > .BXKoUPp7c7k-:empty,
+.bEkR8GP-ayA- .kg8VJS07NZk- > .EMODpr0Dv34-:empty { display: none; }
+
+/* Avatars and logos: square crops. */
+.kg8VJS07NZk- .BXKoUPp7c7k-,
+.LXH2DSBg9Y4- { aspect-ratio: 1 / 1; object-fit: cover; }
+
+/* In-game achievement notification. */
+.g8jFtJeCsLM- { flex: none; }
+
+/* The drawings: a controller, a battery, a disk, Steam's mark — one size, centred in the picture's place, in the accent. */
+.eDelcuEk4N4-,
+.bEkR8GP-ayA- ._-53ewZwa5MM- {
+  width: 40px; height: 40px; aspect-ratio: 1 / 1; flex-shrink: 0;
+  padding: 2px; box-sizing: border-box; transform: none;
+  color: var(--cn-icon-color);
+}
+.eDelcuEk4N4- svg,
+.eDelcuEk4N4- path { fill: var(--cn-icon-color); color: var(--cn-icon-color); }
+
+/* The status bar at the side of a friend's avatar: no glow. */
+.f0Hsd0awDV4- { box-shadow: none; }
+
+/* Text: a title and at most two lines, read from a sofa. */
+.kg8VJS07NZk- .vjeKRorxqWY- { margin: 5px 20px 5px 12px; flex: 0 1 auto; min-width: 0; width: auto; }
+.bEkR8GP-ayA- .kg8VJS07NZk- > .vjeKRorxqWY-:first-child,
+.bEkR8GP-ayA- .kg8VJS07NZk- > .BXKoUPp7c7k-:empty + .vjeKRorxqWY-,
+.bEkR8GP-ayA- .kg8VJS07NZk- > .EMODpr0Dv34-:empty + .vjeKRorxqWY- { margin-left: 20px; }
+.kg8VJS07NZk- .UWjdKshdhD8- { display: flex; align-items: center; height: auto; line-height: normal; }
+.kg8VJS07NZk- .RZ1644uUH-k- {
+  font-family: "Fira Sans", "Motiva Sans", Arial, sans-serif;
+  font-weight: 700; font-size: 16px; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--cn-title-color);
+}
+.kg8VJS07NZk- .q9vQBNOskjU- {
+  margin-right: 6px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  color: var(--cn-icon-color);
+}
+.kg8VJS07NZk- .q9vQBNOskjU- > svg,
+.kg8VJS07NZk- .q9vQBNOskjU- path { fill: var(--cn-icon-color); color: var(--cn-icon-color); display: block; }
+.kg8VJS07NZk- ._5LTIC-a3DVw-,
+.kg8VJS07NZk-._5OrWG-2Mx14- ._5LTIC-a3DVw- {
+  font-family: "Fira Sans", "Motiva Sans", Arial, sans-serif;
+  font-size: 14px; line-height: 1.2;
+  overflow: hidden; text-overflow: ellipsis;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal;
+  color: var(--cn-subtitle-color);
+  height: auto;
+}
+
+/* The notices of one word: their drawing in the picture's place, their words in sentence case (some of Steam's
+   translations are written in capitals), the percentage right after them. Yellow for low, red for almost empty. */
+.bEkR8GP-ayA- > .zSXWjqCEvAc-,
+.bEkR8GP-ayA- > .icl8saCuPRw- {
+  --nova-toast-state: var(--cx-warn);
+  padding: 12px 20px 12px 12px; gap: 12px;
+  color: var(--cn-title-color);
+  font-family: "Fira Sans", "Motiva Sans", Arial, sans-serif;
+  font-weight: 700; font-size: 16px; line-height: 1.2; letter-spacing: 0; text-transform: none;
+}
+.bEkR8GP-ayA- > .zSXWjqCEvAc-.eG7OqHwetAs- { --nova-toast-state: var(--cx-error); }
+.bEkR8GP-ayA- > .zSXWjqCEvAc- .bxZ7ODc70ns-,
+.bEkR8GP-ayA- > .zSXWjqCEvAc- ._3m0BMUyk-6o-,
+.bEkR8GP-ayA- > .icl8saCuPRw- ._5LGa8rKPxQA- {
+  width: 40px; height: 40px; flex: none; margin: 0; padding: 2px; box-sizing: border-box;
+  color: var(--nova-toast-state);
+}
+.bEkR8GP-ayA- > .zSXWjqCEvAc- .-yXLRMT9VYI-,
+.bEkR8GP-ayA- > .icl8saCuPRw- .-yXLRMT9VYI- {
+  flex: 0 1 auto; min-width: 0; text-transform: lowercase;
+}
+.bEkR8GP-ayA- > .zSXWjqCEvAc- .-yXLRMT9VYI-::first-letter,
+.bEkR8GP-ayA- > .icl8saCuPRw- .-yXLRMT9VYI-::first-letter { text-transform: uppercase; }
+.bEkR8GP-ayA- > .zSXWjqCEvAc- .g7B5iphL64g- {
+  flex: none; text-align: start; color: var(--nova-toast-state); font-variant-numeric: tabular-nums;
+}
+
+/* A friend's game, in the accent. */
+.kg8VJS07NZk- .eemnb-pzGzA- { font-weight: 700; color: var(--cx-accent); }
+
+/* Achievement Customizer (1.4.1) draws its achievement toast absolutely, centred on a toast holder it expects to be as
+   tall as Steam's own popup, and 58 px above the bottom of it in game (data-edge « ingame »). Put it back in the flow:
+   the toasts window above places it at the chosen edge, as wide as its words, like Steam's own toasts. */
+.bEkR8GP-ayA- > .ac-toast:not(.ac-preview) {
+  position: relative !important;
+  left: auto; right: auto; top: auto; bottom: auto;
+  translate: none;
+  width: auto; max-width: 100%; height: auto; max-height: 100%;
+  display: flex; align-items: center;
+  margin: 0;
+}
+/* Its card: as tall as the bubble, never taller than the window (72 px before scaling), whatever height the plugin gives it. */
+.bEkR8GP-ayA- > .ac-toast:not(.ac-preview) .ac-card {
+  width: 100%; height: auto !important; min-height: 64px; max-height: var(--nova-toast-h); box-sizing: border-box; overflow: hidden;
+}
+/* Its label « Succès débloqué » (10 px tracked capitals in the plugin) and the rarity (9 px) in sentence case at these
+   sizes, before the toast's scaling (× 1.5 in « Grande »). */
+.bEkR8GP-ayA- > .ac-toast .ac-eyebrow-label { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.bEkR8GP-ayA- > .ac-toast .ac-pct { letter-spacing: 0; font-size: 11px; }

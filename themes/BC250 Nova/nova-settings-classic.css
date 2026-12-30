@@ -1,0 +1,33 @@
+/* BC250 Nova 3.1.0 — nova-settings-classic.css: Steam's Settings, option « Réglages de Steam » : Classique.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* BC250 Nova — Steam's Settings page, taken over from « Custom Settings Page » (Leozito, Machine Ready TV), with Nova's
+   values: background « Custom Gradient » raised ink to ink, interface « Dark », marker and highlights accent. */
+
+/* The whole page. */
+:root .XmRaTX9nRio- {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cx-raised) 82%, transparent), color-mix(in srgb, var(--cx-ink) 88%, transparent)) !important;
+}
+
+/* Left: the list of pages. */
+:root .bJnp2JbJE5I- { background: rgba(0, 0, 0, 0.2) !important; }
+:root ._2z011FprYp4-:focus,
+:root ._2z011FprYp4-.KlMMMvJKCns- {
+  border-left: 2px solid var(--cx-accent);
+}
+:root ._2z011FprYp4-:focus {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cx-accent) 32%, transparent), color-mix(in srgb, var(--cx-accent) 0%, transparent)) !important;
+}
+:root ._2z011FprYp4-.KlMMMvJKCns- {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cx-accent) 14%, transparent), color-mix(in srgb, var(--cx-accent) 0%, transparent));
+}
+
+/* Right: the page itself, its rows, and the row that has the focus. */
+:root .wX5zd8908TY- { background: transparent; }
+:root .kwxrGJQL5-4-.-ELZx7BKnW4- { background: rgba(0, 0, 0, 0.2); }
+:root .kwxrGJQL5-4-:not(.-EO4FT59VAE-).ypXE1Kh2LZY-.gpfocus,
+:root .kwxrGJQL5-4-:not(.-EO4FT59VAE-).ypXE1Kh2LZY-.gpfocuswithin {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cx-accent) 20%, transparent), color-mix(in srgb, var(--cx-accent) 5%, transparent));
+  animation: none;
+}

@@ -1,0 +1,15 @@
+/* BC250 Nova 3.1.0 — nova-toast-pos-bottom-right.css. */
+
+/* BC250 Nova — option « Position des notifications », value « Bas à droite » (theme.json, patches). Injected on its own, only when that value is
+   chosen, into the toasts window and Big Picture; it only sets the variables of notifications.css. The bubble sits at the same edge of its window; at a
+   corner it is 24 px from the side, 45 px from the top (under the top bar) or 56 px from the bottom (over the legend). */
+:root:root {
+  --nova-toast-top: auto;
+  --nova-toast-bottom: 56px;
+  --nova-toast-left: auto;
+  --nova-toast-right: 24px;
+  --nova-toast-shift: 0px;
+  --nova-toast-justify: flex-end;
+  --nova-toast-align: flex-end;
+  --nova-toast-from: 8px;
+}

@@ -1,0 +1,22 @@
+/* BC250 Nova 3.1.0 — nova-palette-craie.css: option « Palette », the preset
+   « craie » of the palettes' table. Custom properties only; :root three times wins over the default
+   palette (:root twice) and gives way to a console plugin's own look (:root four times). */
+:root:root:root {
+  --cx-ink: #0d0c0a;
+  --cx-raised: #1b1917;
+  --cx-surface: rgba(238,235,228,0.06);
+  --cx-surface-focus: #31302d;
+  --cx-line: rgba(238,235,228,0.1);
+  --cx-text: #eeebe4;
+  --cx-dim: #b4b1aa;
+  --cx-accent: #eeebe4;
+  --cx-on-accent: #0d0c0a;
+  --cx-place: #edb067;
+  --cx-ok: #7ccd8e;
+  --cx-warn: #efd369;
+  --cx-error: #ed756e;
+  --cx-live: #d33a3c;
+  --cx-on-live: #ffffff;
+  --cx-ring: 0 0 0 3px #0d0c0a, 0 0 0 5px #eeebe4;
+  --cx-ring-art: 0 0 0 3px #0d0c0a, 0 0 0 5px #eeebe4;
+}

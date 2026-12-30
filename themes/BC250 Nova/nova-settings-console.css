@@ -1,0 +1,605 @@
+/* BC250 Nova 3.1.0 — nova-settings-console.css: Steam's Settings, option « Réglages de Steam » : Console.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* ---------- Steam's Settings in the Console form ---------- */
+/* BC250 Nova — « Réglages, forme Console » (option « Réglages de Steam » : Console by default; Classique keeps Steam's layout in
+   the theme's colours). Steam's Settings take the form of the companion plugins' pages, not only their colours: ink
+   ground, a column of sections with the place's head and the console's stroke, 32/22/18/16 px text, one row grammar, the accent
+   fill on the focused row with the control inverted inside it, the console's icons in the column (end of this file).
+   CSS only; no :has() at all, every class written alone (the newest hash, which CSS Loader translates forward
+   after a Steam update) and every :is() list expanded at assembly, so that each rule is filed under a class and never
+   tested against every element; every rule starts with :root:root so that it wins over bigpicture.css (:root) whatever
+   order CSS Loader injects the files in; sizes times --cx-text-scale, motion times --cx-motion (both written by
+   ConsoleDeck › Apparence on every Steam window when it is installed). Injected in the Big Picture window only. */
+
+/* ---------- 1. The ground: the console's ink, no gradient ---------- */
+:root:root .XmRaTX9nRio- { background: var(--cx-ink) !important; }
+:root:root .wX5zd8908TY- { background: transparent !important; border-radius: 0 !important; }
+
+/* ---------- 2. The column: CxRail ---------- */
+:root:root .bJnp2JbJE5I- {
+  background: var(--cx-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: inset -1px 0 0 var(--cx-line);
+}
+:root:root .tDi3vkWVNT8- {
+  padding: var(--cx-space-xl) var(--cx-space-l) var(--cx-space-xxl) var(--cx-space-l) !important;
+  box-sizing: border-box;
+}
+/* The head: the place, then the console's stroke (the only one of the screen). Drawn by the list's ::before, so it scrolls with
+   the list as CxRail's head does. The words follow Steam's language (see « lang » below); without one, the stroke alone. */
+:root:root .tDi3vkWVNT8-::before {
+  content: ""; display: block; width: auto; min-width: 26px; white-space: normal; overflow-wrap: break-word; /* A long place's name wraps, never cut (« Réglages avancés de Steam ») */
+  margin: 0 0 var(--cx-space-xl) var(--cx-space-l); padding-bottom: var(--cx-space-s);
+  background: linear-gradient(var(--cx-accent), var(--cx-accent)) left bottom / 26px 3px no-repeat;
+  font-size: calc(var(--cx-fs-title) * var(--cx-text-scale)); font-weight: 800; line-height: 1.2; color: var(--cx-text);
+  text-transform: none; letter-spacing: 0;
+}
+/* The Big Picture window carries Steam's language (<html lang="fr">): French for French, English otherwise. A game's
+   Properties use the same dialog: their head says so.
+   « Paramètres » alone names ConsoleDeck's settings hub when it is installed, which the Steam menu's entry then opens;
+   this page is the hub's « Réglages avancés de Steam » / « Steam’s advanced settings », with the same words.
+   The words only on Steam's own Settings page: Steam sets its dialog right inside a dialog content's inner width (read on
+   the console, /settings), while Decky's settings and the plugins' pages built on the same component (SidebarNavigation)
+   set it straight in their route's page. There, the stroke alone. */
+:root:root .LfGMZCNzH20- > .XmRaTX9nRio- .tDi3vkWVNT8-::before { content: "Steam’s advanced settings"; }
+:root:root:lang(fr) .LfGMZCNzH20- > .XmRaTX9nRio- .tDi3vkWVNT8-::before { content: "Réglages avancés de Steam"; }
+/* As heavy as the two rules above (one more :root), and after them: a game's Properties keep their head wherever Steam
+   sets their dialog. */
+:root:root:root ._2udqjZxUYZ8- .tDi3vkWVNT8-::before { content: "Properties"; }
+:root:root:root:lang(fr) ._2udqjZxUYZ8- .tDi3vkWVNT8-::before { content: "Propriétés"; }
+:root:root ._2z011FprYp4- {
+  display: flex !important; align-items: center;
+  min-height: 44px; box-sizing: border-box; margin: 0 0 2px !important;
+  padding: var(--cx-space-s) var(--cx-space-l) !important;
+  border: 0 !important; border-radius: var(--cx-radius) !important;
+  background: transparent !important; color: var(--cx-text) !important;
+  font-size: calc(var(--cx-fs-body) * var(--cx-text-scale)) !important; font-weight: 600; line-height: 1.25;
+  text-transform: none; letter-spacing: 0; animation: none !important; box-shadow: none; transform: none !important;
+}
+/* Steam enlarges the open section's icon and words by 1.1 (ScaledChildren): the fill marks it here, nothing grows. */
+:root:root ._2z011FprYp4- .-voy6YS5gVI- {
+  transform: none !important; animation: none !important; gap: var(--cx-space-m); align-items: center; min-width: 0; flex: 1 1 auto;
+}
+:root:root ._2Dsdn0Fwg7g- {
+  font: inherit !important; color: inherit !important; min-width: 0; overflow-wrap: anywhere; white-space: normal !important;
+  text-overflow: clip !important; overflow: visible !important;
+}
+:root:root .uhMC-cx3wOw- {
+  flex: 0 0 auto; width: 1.15em !important; height: 1.15em !important; min-width: 0 !important; margin: 0 !important;
+  color: inherit !important; opacity: 0.9;
+}
+:root:root .uhMC-cx3wOw- svg { width: 100% !important; height: 100% !important; color: inherit !important; }
+/* The open section: cxOn (lighter ground, words and icon in the accent, a fine outline), also while the focus is in the page. */
+:root:root ._2z011FprYp4-.KlMMMvJKCns- {
+  background: var(--cx-surface-focus) !important; color: var(--cx-accent) !important; font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cx-accent) 55%, transparent);
+}
+:root:root ._2z011FprYp4-.KlMMMvJKCns- .uhMC-cx3wOw-,
+:root:root ._2z011FprYp4-.gpfocus .uhMC-cx3wOw-,
+:root:root ._2z011FprYp4-:focus .uhMC-cx3wOw- { opacity: 1; }
+/* The focus: the accent's fill, words and icon in ink. */
+:root:root ._2z011FprYp4-.gpfocus,
+:root:root ._2z011FprYp4-:focus {
+  background: var(--cx-accent) !important; color: var(--cx-on-accent) !important; box-shadow: none;
+}
+/* Steam's four groups come back: air, without a stroke. */
+:root:root .P22D4NZrWWg- {
+  display: block !important; height: var(--cx-space-l) !important; margin: 0 !important; padding: 0 !important;
+  background: none !important; border: 0 !important;
+}
+
+/* ---------- 3. The page: its title, its sections, a bounded measure ---------- */
+:root:root .XgL1zVKoM5U- .LfGMZCNzH20- { max-width: min(100%, 980px); }
+:root:root .XgL1zVKoM5U- .DialogHeader {
+  font-size: calc(var(--cx-fs-h1) * var(--cx-text-scale)) !important; font-weight: 800 !important; line-height: 1.15 !important;
+  color: var(--cx-text) !important; text-transform: none !important; letter-spacing: 0 !important;
+  margin: 0 0 var(--cx-space-xl) !important; padding: 0 !important;
+}
+/* .DialogControlsSectionHeader: the same title in Decky's settings and the plugins' pages (16 px capitals there). */
+:root:root .XgL1zVKoM5U- .SettingsDialogSubHeader,
+:root:root .XgL1zVKoM5U- .mrLdX-Ov09I-,
+:root:root .XgL1zVKoM5U- .DialogControlsSectionHeader {
+  font-size: calc(var(--cx-fs-title) * var(--cx-text-scale)) !important; font-weight: 700 !important; line-height: 1.25 !important;
+  color: var(--cx-text) !important; text-transform: none !important; letter-spacing: 0 !important;
+  margin: var(--cx-space-s) 0 var(--cx-space-m) !important; padding: 0 !important;   /* Steam's section already has 24 px above: 32 in all */
+}
+:root:root .XgL1zVKoM5U- .DialogBody > :first-child > .SettingsDialogSubHeader:first-child,
+:root:root .XgL1zVKoM5U- .DialogBody > :first-child > .mrLdX-Ov09I-:first-child {
+  margin-top: 0 !important;
+}
+:root:root .XgL1zVKoM5U- .HkBmDBsdm70-,
+:root:root .XgL1zVKoM5U- .vCt9tDip4fg- {
+  font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; line-height: 1.4 !important; max-width: var(--cx-measure);
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+
+/* ---------- 4. The row: CxRow ---------- */
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-:not(.-EO4FT59VAE-) {
+  min-height: 56px; box-sizing: border-box;
+  padding: var(--cx-space-m) var(--cx-space-l) !important;
+  margin: 0 0 var(--cx-space-s) !important;
+  border-radius: var(--cx-radius) !important;
+  color: var(--cx-text); animation: none !important; overflow: visible !important;
+}
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.-ELZx7BKnW4-:not(.-EO4FT59VAE-) {
+  background: var(--cx-surface) !important;
+}
+/* The row that fills on focus cuts what overflows its corners (Steam's focus ground never pokes out). */
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-:not(.-EO4FT59VAE-) {
+  overflow: hidden !important;
+}
+:root:root .XgL1zVKoM5U- .ApdBYSq-TZo- {
+  font-size: calc(var(--cx-fs-body) * var(--cx-text-scale)) !important; font-weight: 600 !important; line-height: 1.3 !important;
+  color: inherit !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+:root:root .XgL1zVKoM5U- ._7IQ7dO6JJsQ- {
+  font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; line-height: 1.4 !important;
+  color: inherit !important; opacity: 0.74; max-width: var(--cx-measure); margin-top: var(--cx-space-xs);
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+:root:root .XgL1zVKoM5U- .-mv7APUvgY0- svg { color: inherit !important; opacity: 0.9; }
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.tZJ0p3KkoMw- { opacity: 0.55; }
+/* System › About: its 21 lines of information carry Background and HighlightOnFocus, like every other row: they keep
+   the row's grammar (no sheet of their own). */
+:root:root .XgL1zVKoM5U- .ls-795tDYbY- {
+  font-size: calc(var(--cx-fs-body) * var(--cx-text-scale)) !important; color: inherit !important;
+}
+
+/* ---------- 5. The focused row: the accent's fill, without a halo ---------- */
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-:not(.-EO4FT59VAE-).gpfocus,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-:not(.-EO4FT59VAE-).gpfocuswithin {
+  background: var(--cx-accent) !important; color: var(--cx-on-accent) !important; box-shadow: none !important;
+}
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .ApdBYSq-TZo-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus ._7IQ7dO6JJsQ-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .ls-795tDYbY-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .-mv7APUvgY0- svg,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .ApdBYSq-TZo-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin ._7IQ7dO6JJsQ-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .ls-795tDYbY-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .-mv7APUvgY0- svg {
+  color: var(--cx-on-accent) !important;
+}
+/* A row without HighlightOnFocus never fills: Nova's focus ring stays off here, its control carries the focus. */
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.gpfocus:not(.ypXE1Kh2LZY-) {
+  box-shadow: var(--cx-ring) !important;
+}
+
+/* ---------- 6. The controls ---------- */
+/* Pills: a list and a button. */
+:root:root .XgL1zVKoM5U- .NpNHKlakUCs-,
+:root:root .XgL1zVKoM5U- button.VCubv9Yx4Q0-.DialogButton {
+  min-height: 44px; padding: var(--cx-space-s) var(--cx-space-xl) !important; border-radius: 999px !important;
+  background: color-mix(in srgb, var(--cx-text) 9%, transparent) !important; color: var(--cx-text) !important;
+  font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; font-weight: 700 !important;
+  text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important;
+}
+:root:root .XgL1zVKoM5U- .NpNHKlakUCs- svg,
+:root:root .XgL1zVKoM5U- button.VCubv9Yx4Q0-.DialogButton svg { color: inherit !important; fill: currentColor; }
+/* An icon button of fixed width (Keyboard › « Afficher le clavier », 40 px): no padding, or its icon shrinks to nothing. */
+:root:root .XgL1zVKoM5U- button.oBYoSZy2Olg-.DialogButton {
+  padding: 0 !important; width: 44px; min-width: 44px;
+}
+/* Outside a filled row (a component of its own): the double ring of an object. */
+:root:root .XgL1zVKoM5U- .NpNHKlakUCs-.gpfocus,
+:root:root .XgL1zVKoM5U- .NpNHKlakUCs-:focus,
+:root:root .XgL1zVKoM5U- button.VCubv9Yx4Q0-.DialogButton.gpfocus,
+:root:root .XgL1zVKoM5U- button.VCubv9Yx4Q0-.DialogButton:focus {
+  background: var(--cx-surface-focus) !important; color: var(--cx-text) !important; box-shadow: var(--cx-ring) !important;
+}
+/* Inside a filled row: the pill inverts (where A acts). */
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .NpNHKlakUCs-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus button.VCubv9Yx4Q0-.DialogButton,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .NpNHKlakUCs-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin button.VCubv9Yx4Q0-.DialogButton {
+  background: var(--cx-on-accent) !important; color: var(--cx-accent) !important; box-shadow: none !important;
+}
+/* Two controls on one row (Display › night mode, « between 21:00 and 6:00 »): the one with the focus is ringed in ink. */
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .NpNHKlakUCs-.gpfocus,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .NpNHKlakUCs-:focus,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus button.VCubv9Yx4Q0-.DialogButton.gpfocus,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus button.VCubv9Yx4Q0-.DialogButton:focus,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .NpNHKlakUCs-.gpfocus,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .NpNHKlakUCs-:focus,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin button.VCubv9Yx4Q0-.DialogButton.gpfocus,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin button.VCubv9Yx4Q0-.DialogButton:focus {
+  box-shadow: 0 0 0 2px var(--cx-accent), 0 0 0 4px var(--cx-on-accent) !important;
+}
+/* The primary button (one per screen, Family): full accent; focus a light ring and 1.04. */
+:root:root .XgL1zVKoM5U- button.DialogButton.Primary {
+  background: var(--cx-accent) !important; color: var(--cx-on-accent) !important;
+  transition: transform calc(var(--cx-dur-fast) * var(--cx-motion)) var(--cx-ease);
+}
+:root:root .XgL1zVKoM5U- button.DialogButton.Primary.gpfocus,
+:root:root .XgL1zVKoM5U- button.DialogButton.Primary:focus {
+  background: var(--cx-accent) !important; color: var(--cx-on-accent) !important; box-shadow: var(--cx-ring-art) !important; transform: scale(1.04);
+}
+/* Rich labels of a list (Time zone: UTC, name, cities): their words take the pill's colour — Steam paints the name line
+   in its own dark ink (#0e141b) on a focused list, which would vanish in the inverted pill. */
+:root:root .XgL1zVKoM5U- ._3L1VI5GIie4-,
+:root:root .XgL1zVKoM5U- .O6SsL9fKklo-,
+:root:root .XgL1zVKoM5U- .DialogDropDown_CurrentDisplay {
+  font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important;
+  color: inherit !important;
+}
+:root:root .XgL1zVKoM5U- .YPbcZU2JQOg-,
+:root:root .XgL1zVKoM5U- .cmSOQfHwvqo- {
+  font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; font-weight: 400 !important; opacity: 0.74; color: inherit !important;
+}
+/* Toggle: the companion plugins' toggle. Steam's geometry kept. */
+:root:root .XgL1zVKoM5U- .mF7P-GaWW84- {
+  background: color-mix(in srgb, var(--cx-text) 18%, transparent) !important;
+}
+:root:root .XgL1zVKoM5U- .MGJwtg4H5Gw- { background: var(--cx-text) !important; box-shadow: none !important; }
+:root:root .XgL1zVKoM5U- .afIqIzaVohw-.kYWJ-fTvdPQ- .MGJwtg4H5Gw- { background: var(--cx-on-accent) !important; }
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .mF7P-GaWW84-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .mF7P-GaWW84- {
+  background: color-mix(in srgb, var(--cx-on-accent) 18%, transparent) !important; box-shadow: inset 0 0 0 2px var(--cx-on-accent) !important;
+}
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .mF7P-GaWW84-::before,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .mF7P-GaWW84-::before {
+  background: var(--cx-on-accent) !important;
+}
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .MGJwtg4H5Gw-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .MGJwtg4H5Gw- {
+  background: var(--cx-on-accent) !important;
+}
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .afIqIzaVohw-.kYWJ-fTvdPQ- .MGJwtg4H5Gw-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .afIqIzaVohw-.kYWJ-fTvdPQ- .MGJwtg4H5Gw- {
+  background: var(--cx-accent) !important;
+}
+/* Two toggles on one row (Notifications): the one with the focus is ringed in ink. */
+:root:root .ax09xz49Grs- .afIqIzaVohw-.gpfocus { border-radius: 999px; box-shadow: 0 0 0 3px var(--cx-accent), 0 0 0 6px var(--cx-on-accent) !important; }
+/* Slider: colours only (Steam places the handle in pixels). */
+:root:root .XgL1zVKoM5U- ._064mqllehJ0- { background-color: color-mix(in srgb, var(--cx-text) 10%, transparent) !important; }
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .bhfWNpXbH4Q-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .bhfWNpXbH4Q- { --left-track-color: var(--cx-on-accent); }
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus .bhfWNpXbH4Q-::before,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin .bhfWNpXbH4Q-::before { background: var(--cx-on-accent) !important; }
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus ._064mqllehJ0-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin ._064mqllehJ0- { background-color: color-mix(in srgb, var(--cx-on-accent) 22%, transparent) !important; }
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus ._1MCEBwX9aDk-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin ._1MCEBwX9aDk- {
+  background: var(--cx-on-accent) !important; box-shadow: 0 0 0 2px var(--cx-accent) !important;
+}
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus ._8QUbXerP35s-.Bn3jk5M5rr0-,
+:root:root .XgL1zVKoM5U- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin ._8QUbXerP35s-.Bn3jk5M5rr0- { background: var(--cx-on-accent) !important; }
+:root:root .XgL1zVKoM5U- .lIytNTWn4Pk-,
+:root:root .XgL1zVKoM5U- .mA3CQrjmNSA-,
+:root:root .XgL1zVKoM5U- ._9NUL7pDqdlI- {
+  font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+/* Text input (Keyboard › quick chat). */
+:root:root .XgL1zVKoM5U- .DialogInput {
+  background: var(--cx-ink) !important; color: var(--cx-text) !important; border-radius: 10px !important;
+  box-shadow: inset 0 0 0 1px var(--cx-line) !important; font-size: calc(var(--cx-fs-body) * var(--cx-text-scale)) !important;
+}
+:root:root .XgL1zVKoM5U- .DialogInput.gpfocus,
+:root:root .XgL1zVKoM5U- .DialogInput:focus { box-shadow: var(--cx-ring) !important; }
+/* Radio buttons: pills; the choice in place cxOn; focus the double ring. */
+:root:root .XgL1zVKoM5U- ._6zj1EJeADnw- {
+  border-radius: 999px !important; background: color-mix(in srgb, var(--cx-text) 9%, transparent) !important; color: var(--cx-text) !important;
+  font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; font-weight: 700 !important;
+}
+:root:root .XgL1zVKoM5U- ._6zj1EJeADnw-.mHUNUyJB78w- {
+  background: var(--cx-surface-focus) !important; color: var(--cx-accent) !important;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cx-accent) 55%, transparent) !important;
+}
+:root:root .XgL1zVKoM5U- ._6zj1EJeADnw-.gpfocus,
+:root:root .XgL1zVKoM5U- ._6zj1EJeADnw-:focus { box-shadow: var(--cx-ring) !important; }
+
+/* ---------- 7. Changing section: short, and none under « Animations réduites » (Steam: 320 ms after 80 ms, 80 ms out) ---------- */
+:root:root .JA3DA-Sni-Q-._6ep--B-wEvA- {
+  transition-duration: calc(var(--cx-dur-base) * var(--cx-motion)) !important;
+  transition-delay: calc(40ms * var(--cx-motion)) !important;
+  transition-timing-function: var(--cx-ease) !important;
+}
+:root:root .JA3DA-Sni-Q-.bF-37ZL-5J0- {
+  transition-duration: calc(80ms * var(--cx-motion)) !important;
+}
+
+/* ---------- 8. Pages with components of their own ---------- */
+/* Storage: sentence case, 16 px. */
+:root:root .XgL1zVKoM5U- .PudT8BgYLqA-,
+:root:root .XgL1zVKoM5U- .OjuGFLJQEkg-,
+:root:root .XgL1zVKoM5U- .fLfB9QDH1O8-,
+:root:root .XgL1zVKoM5U- ._6p-RLdqaxCc-,
+:root:root .XgL1zVKoM5U- .WFo-pjspkWg-,
+:root:root .XgL1zVKoM5U- .z0k0gBV8FBA-,
+:root:root .XgL1zVKoM5U- .NQDXaVdE3gk-,
+:root:root .XgL1zVKoM5U- .S7C2PunrURg-,
+:root:root .XgL1zVKoM5U- ._1-MOzqQXfig-,
+:root:root .XgL1zVKoM5U- .sdf5jgKkdpE-,
+:root:root .XgL1zVKoM5U- .p80KJ3SNgV0-,
+:root:root .XgL1zVKoM5U- .nfWSB1OoQTQ- {
+  font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+:root:root .XgL1zVKoM5U- .bf57BN5CfVU- { font-size: calc(var(--cx-fs-body) * var(--cx-text-scale)) !important; font-weight: 600 !important; }
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-.gpfocus,
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-:focus {
+  background: var(--cx-accent) !important; color: var(--cx-on-accent) !important;
+}
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-.gpfocus .bf57BN5CfVU-,
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-.gpfocus .S7C2PunrURg-,
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-.gpfocus .p80KJ3SNgV0-,
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-.gpfocus .nfWSB1OoQTQ-,
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-.gpfocus .NQDXaVdE3gk-,
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-:focus .bf57BN5CfVU-,
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-:focus .S7C2PunrURg-,
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-:focus .p80KJ3SNgV0-,
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-:focus .nfWSB1OoQTQ-,
+:root:root .XgL1zVKoM5U- .lKEFAr8Gjoc-:focus .NQDXaVdE3gk- { color: var(--cx-on-accent) !important; }
+:root:root .XgL1zVKoM5U- .qpvu2cGFiSY-,
+:root:root .XgL1zVKoM5U- ._2Kd9iR6ekFY- {
+  background: var(--cx-surface-focus) !important; color: var(--cx-accent) !important;
+}
+/* A drive (InstallFolder): Steam darkens its words on focus (for its light ground): the accent's fill under them. */
+:root:root .XgL1zVKoM5U- .z0k0gBV8FBA-.gpfocus,
+:root:root .XgL1zVKoM5U- .z0k0gBV8FBA-:focus {
+  background: var(--cx-accent) !important; color: var(--cx-on-accent) !important;
+}
+:root:root .XgL1zVKoM5U- .z0k0gBV8FBA-.gpfocus ._7Oo4nq0m5-A-,
+:root:root .XgL1zVKoM5U- .z0k0gBV8FBA-.gpfocus .OjuGFLJQEkg-,
+:root:root .XgL1zVKoM5U- .z0k0gBV8FBA-.gpfocus .PudT8BgYLqA-,
+:root:root .XgL1zVKoM5U- .z0k0gBV8FBA-:focus ._7Oo4nq0m5-A-,
+:root:root .XgL1zVKoM5U- .z0k0gBV8FBA-:focus .OjuGFLJQEkg-,
+:root:root .XgL1zVKoM5U- .z0k0gBV8FBA-:focus .PudT8BgYLqA- {
+  color: var(--cx-on-accent) !important;
+}
+/* The bar and its dots in shades of the accent: games, DLC, Workshop, shaders, others, free.
+   The legend names every part: colour never carries the meaning alone. */
+:root:root .XgL1zVKoM5U- .SeIG9dGai4g- { background-color: var(--cx-accent) !important; }
+:root:root .XgL1zVKoM5U- ._6ZSMN0nlN0c- { background-color: color-mix(in srgb, var(--cx-accent) 60%, var(--cx-ink)) !important; }
+:root:root .XgL1zVKoM5U- .uUUPrvkfEA0- { background-color: color-mix(in srgb, var(--cx-accent) 38%, var(--cx-ink)) !important; }
+:root:root .XgL1zVKoM5U- .TG7a20egKQw- { background-color: color-mix(in srgb, var(--cx-text) 45%, transparent) !important; }
+:root:root .XgL1zVKoM5U- ._3S-MehAVKQ4-,
+:root:root .XgL1zVKoM5U- .c3eYrRPI3jY- { background-color: color-mix(in srgb, var(--cx-text) 26%, transparent) !important; }
+:root:root .XgL1zVKoM5U- .ThiIR4KIGs0- { background-color: color-mix(in srgb, var(--cx-text) 62%, transparent) !important; }
+:root:root .XgL1zVKoM5U- .Ai04dU-StmY- { background-color: color-mix(in srgb, var(--cx-accent) 24%, var(--cx-ink)) !important; }
+:root:root .XgL1zVKoM5U- ._8cX9t4ga0cM- { background-color: var(--cx-surface) !important; }
+/* Game recording: mode cards are objects; the one in place cxOn; focus the double ring; the pip in the accent. */
+:root:root .lTCTwzSuWec- { background: var(--cx-surface) !important; border-radius: var(--cx-radius) !important; overflow: visible !important; }
+:root:root .lTCTwzSuWec-.wUV6ipJKOzY- {
+  background: var(--cx-surface-focus) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cx-accent) 55%, transparent);
+}
+:root:root .lTCTwzSuWec-.gpfocus,
+:root:root .lTCTwzSuWec-:focus { box-shadow: var(--cx-ring) !important; }
+:root:root .o-AemyQqSJI- { background: var(--cx-accent) !important; border-color: var(--cx-accent) !important; }
+:root:root .EuXRWFfTTiU- { font-size: calc(var(--cx-fs-body) * var(--cx-text-scale)) !important; font-weight: 700 !important; }
+:root:root .gxf2EZ21nhE- { font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; opacity: 0.74; max-width: var(--cx-measure); }
+/* Controller: « USB » as a 13 px chip, the name as a label (current client: Dongle). */
+:root:root .eaDVQYw2JvM-,
+:root:root .v5AlAvVCAPQ- {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, currentColor 12%, transparent); font-size: 13px !important; font-weight: 700; text-transform: none !important; letter-spacing: 0 !important;
+}
+:root:root .SBmmgYjWLsc- { font-size: calc(var(--cx-fs-body) * var(--cx-text-scale)) !important; font-weight: 600 !important; }
+:root:root .LiQmTm7nq0Q- { font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; }
+/* Customization: startup movies are pictures: the light ring on focus. */
+:root:root .efUzCh6PDXs- { border-radius: var(--cx-radius) !important; }
+:root:root .efUzCh6PDXs-.gpfocus,
+:root:root .efUzCh6PDXs-:focus { box-shadow: var(--cx-ring-art) !important; }
+/* Family: the primary button of the invitation screen. */
+:root:root .QLC2n-jFyis- { background: var(--cx-accent) !important; color: var(--cx-on-accent) !important; border-radius: 999px !important; }
+:root:root .QLC2n-jFyis-.gpfocus,
+:root:root .QLC2n-jFyis-:focus { box-shadow: var(--cx-ring-art) !important; transform: scale(1.04); }
+/* Notifications: the section headers in sentence case, 22 px. */
+:root:root .-gX48zI5kYw- {
+  font-size: calc(var(--cx-fs-title) * var(--cx-text-scale)) !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+/* Texts of their own at 12-13 px in Steam (Customization, Home, a game's launch options). */
+:root:root .XgL1zVKoM5U- .pMkJ3io-ZLk-,
+:root:root .XgL1zVKoM5U- .y9tHxjR9d2g-,
+:root:root .XgL1zVKoM5U- .tf2ztRpX1Zc-,
+:root:root .XgL1zVKoM5U- .GtIfhcGyDJI- {
+  font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; line-height: 1.4 !important; max-width: var(--cx-measure);
+}
+:root:root .XgL1zVKoM5U- .tf2ztRpX1Zc- div { font-size: inherit !important; }
+/* The column headers « Bulle de notification » / « Son » (10 px capitals) and the 20 lines of targets (13 px). */
+:root:root .-gX48zI5kYw- .ax09xz49Grs- > div {
+  font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; font-weight: 600 !important; line-height: 1.2;
+  text-transform: none !important; letter-spacing: 0 !important; overflow-wrap: anywhere;
+}
+:root:root .XgL1zVKoM5U- .onLSYXBtvEU- { font-size: calc(var(--cx-fs-meta) * var(--cx-text-scale)) !important; }
+/* The target pills (« e-mail, bulle de notification, mobile… »): Steam rings them with an outline that pulses 20 times;
+   a still double ring instead. The current client's class is unknown to the tables: written by hand. */
+:root:root .Qq0VJLggr78-.gpfocus::after,
+:root:root .Qq0VJLggr78-:focus::after { animation: none !important; outline: none !important; box-shadow: var(--cx-ring); border-radius: inherit; }
+
+/* ---------- Icons of the Settings column ---------- */
+/* The console's icons in the column of Steam's Settings: each of Steam's icons is recognised by the start of its own SVG
+   path and redrawn in place with a Font Awesome icon (no :has(); an icon Steam changes keeps Steam's look). */
+/* Système: FaCog */
+:root:root .uhMC-cx3wOw- path[d^='M33 20.38V15.62L29.07 14.9C28.8121 1'] {
+  d: path('M487.4 315.7l-42.6-24.6c4.3-23.2 4.3-47 0-70.2l42.6-24.6c4.9-2.8 7.1-8.6 5.5-14-11.1-35.6-30-67.8-54.7-94.6-3.8-4.1-10-5.1-14.8-2.3L380.8 110c-17.9-15.4-38.5-27.3-60.8-35.1V25.8c0-5.6-3.9-10.5-9.4-11.7-36.7-8.2-74.3-7.8-109.2 0-5.5 1.2-9.4 6.1-9.4 11.7V75c-22.2 7.9-42.8 19.8-60.8 35.1L88.7 85.5c-4.9-2.8-11-1.9-14.8 2.3-24.7 26.7-43.6 58.9-54.7 94.6-1.7 5.4.6 11.2 5.5 14L67.3 221c-4.3 23.2-4.3 47 0 70.2l-42.6 24.6c-4.9 2.8-7.1 8.6-5.5 14 11.1 35.6 30 67.8 54.7 94.6 3.8 4.1 10 5.1 14.8 2.3l42.6-24.6c17.9 15.4 38.5 27.3 60.8 35.1v49.2c0 5.6 3.9 10.5 9.4 11.7 36.7 8.2 74.3 7.8 109.2 0 5.5-1.2 9.4-6.1 9.4-11.7v-49.2c22.2-7.9 42.8-19.8 60.8-35.1l42.6 24.6c4.9 2.8 11 1.9 14.8-2.3 24.7-26.7 43.6-58.9 54.7-94.6 1.5-5.5-.7-11.3-5.6-14.1zM256 336c-44.1 0-80-35.9-80-80s35.9-80 80-80 80 35.9 80 80-35.9 80-80 80z');
+  transform: translate(1.8px, 1.8px) scale(0.063281); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M33 20.38V15.62L29.07 14.9C28.8121 1'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M33 20.38V15.62L29.07 14.9C28.8121 1'] ~ svg { display: none !important; }
+/* Internet: FaNetworkWired */
+:root:root .uhMC-cx3wOw- path[d^='M3 33H10.54C10.5374 31.0011 9.74211'] {
+  d: path('M640 264v-16c0-8.84-7.16-16-16-16H344v-40h72c17.67 0 32-14.33 32-32V32c0-17.67-14.33-32-32-32H224c-17.67 0-32 14.33-32 32v128c0 17.67 14.33 32 32 32h72v40H16c-8.84 0-16 7.16-16 16v16c0 8.84 7.16 16 16 16h104v40H64c-17.67 0-32 14.33-32 32v128c0 17.67 14.33 32 32 32h160c17.67 0 32-14.33 32-32V352c0-17.67-14.33-32-32-32h-56v-40h304v40h-56c-17.67 0-32 14.33-32 32v128c0 17.67 14.33 32 32 32h160c17.67 0 32-14.33 32-32V352c0-17.67-14.33-32-32-32h-56v-40h104c8.84 0 16-7.16 16-16zM256 128V64h128v64H256zm-64 320H96v-64h96v64zm352 0h-96v-64h96v64z');
+  transform: translate(1.8px, 5.04px) scale(0.050625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M3 33H10.54C10.5374 31.0011 9.74211'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M3 33H10.54C10.5374 31.0011 9.74211'] ~ svg { display: none !important; }
+/* Stockage: FaHdd */
+:root:root .uhMC-cx3wOw- path[d^='M33 19.9286H3L7.35714 6H28.6429L33 1'] {
+  d: path('M576 304v96c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48v-96c0-26.51 21.49-48 48-48h480c26.51 0 48 21.49 48 48zm-48-80a79.557 79.557 0 0 1 30.777 6.165L462.25 85.374A48.003 48.003 0 0 0 422.311 64H153.689a48 48 0 0 0-39.938 21.374L17.223 230.165A79.557 79.557 0 0 1 48 224h480zm-48 96c-17.673 0-32 14.327-32 32s14.327 32 32 32 32-14.327 32-32-14.327-32-32-32zm-96 0c-17.673 0-32 14.327-32 32s14.327 32 32 32 32-14.327 32-32-14.327-32-32-32z');
+  transform: translate(1.8px, 3.6px) scale(0.05625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M33 19.9286H3L7.35714 6H28.6429L33 1'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M33 19.9286H3L7.35714 6H28.6429L33 1'] ~ svg { display: none !important; }
+/* Bluetooth: FaBluetoothB */
+:root:root .uhMC-cx3wOw- path[d^='M29.41 11L16.81 2H14V13.68L8.17999 9'] {
+  d: path('M196.48 260.023l92.626-103.333L143.125 0v206.33l-86.111-86.111-31.406 31.405 108.061 108.399L25.608 368.422l31.406 31.405 86.111-86.111L145.84 512l148.552-148.644-97.912-103.333zm40.86-102.996l-49.977 49.978-.338-100.295 50.315 50.317zM187.363 313.04l49.977 49.978-50.315 50.316.338-100.294z');
+  transform: translate(7.875px, 1.8px) scale(0.063281); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M29.41 11L16.81 2H14V13.68L8.17999 9'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M29.41 11L16.81 2H14V13.68L8.17999 9'] ~ svg { display: none !important; }
+/* Affichage: FaTv */
+:root:root .uhMC-cx3wOw- path[d^='M34 6H2V28H10.6L9 34H27L25.4 28H34V6ZM30 24H6V10H30V24Z'] {
+  d: path('M592 0H48A48 48 0 0 0 0 48v320a48 48 0 0 0 48 48h240v32H112a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16H352v-32h240a48 48 0 0 0 48-48V48a48 48 0 0 0-48-48zm-16 352H64V64h512z');
+  transform: translate(1.8px, 5.04px) scale(0.050625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M34 6H2V28H10.6L9 34H27L25.4 28H34V6ZM30 24H6V10H30V24Z'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M34 6H2V28H10.6L9 34H27L25.4 28H34V6ZM30 24H6V10H30V24Z'] ~ svg { display: none !important; }
+/* Consommation: FaPowerOff */
+:root:root .uhMC-cx3wOw- path[d^='M10.9691 29.9823L14.2224 17.7778H7.1'] {
+  d: path('M400 54.1c63 45 104 118.6 104 201.9 0 136.8-110.8 247.7-247.5 248C120 504.3 8.2 393 8 256.4 7.9 173.1 48.9 99.3 111.8 54.2c11.7-8.3 28-4.8 35 7.7L162.6 90c5.9 10.5 3.1 23.8-6.6 31-41.5 30.8-68 79.6-68 134.9-.1 92.3 74.5 168.1 168 168.1 91.6 0 168.6-74.2 168-169.1-.3-51.8-24.7-101.8-68.1-134-9.7-7.2-12.4-20.5-6.5-30.9l15.8-28.1c7-12.4 23.2-16.1 34.8-7.8zM296 264V24c0-13.3-10.7-24-24-24h-32c-13.3 0-24 10.7-24 24v240c0 13.3 10.7 24 24 24h32c13.3 0 24-10.7 24-24z');
+  transform: translate(1.6px, 1.6px) scale(0.05625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M10.9691 29.9823L14.2224 17.7778H7.1'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M10.9691 29.9823L14.2224 17.7778H7.1'] ~ svg { display: none !important; }
+/* Audio: FaVolumeUp */
+:root:root .uhMC-cx3wOw- path[d^='M14.16 6L5.11 13.4H1V23.27H5.11L14.15 30.67V6H14.16Z'] {
+  d: path('M215.03 71.05L126.06 160H24c-13.26 0-24 10.74-24 24v144c0 13.25 10.74 24 24 24h102.06l88.97 88.95c15.03 15.03 40.97 4.47 40.97-16.97V88.02c0-21.46-25.96-31.98-40.97-16.97zm233.32-51.08c-11.17-7.33-26.18-4.24-33.51 6.95-7.34 11.17-4.22 26.18 6.95 33.51 66.27 43.49 105.82 116.6 105.82 195.58 0 78.98-39.55 152.09-105.82 195.58-11.17 7.32-14.29 22.34-6.95 33.5 7.04 10.71 21.93 14.56 33.51 6.95C528.27 439.58 576 351.33 576 256S528.27 72.43 448.35 19.97zM480 256c0-63.53-32.06-121.94-85.77-156.24-11.19-7.14-26.03-3.82-33.12 7.46s-3.78 26.21 7.41 33.36C408.27 165.97 432 209.11 432 256s-23.73 90.03-63.48 115.42c-11.19 7.14-14.5 22.07-7.41 33.36 6.51 10.36 21.12 15.14 33.12 7.46C447.94 377.94 480 319.54 480 256zm-141.77-76.87c-11.58-6.33-26.19-2.16-32.61 9.45-6.39 11.61-2.16 26.2 9.45 32.61C327.98 228.28 336 241.63 336 256c0 14.38-8.02 27.72-20.92 34.81-11.61 6.41-15.84 21-9.45 32.61 6.43 11.66 21.05 15.8 32.61 9.45 28.23-15.55 45.77-45 45.77-76.88s-17.54-61.32-45.78-76.86z');
+  transform: translate(1.8px, 3.6px) scale(0.05625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M14.16 6L5.11 13.4H1V23.27H5.11L14.15 30.67V6H14.16Z'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M14.16 6L5.11 13.4H1V23.27H5.11L14.15 30.67V6H14.16Z'] ~ svg { display: none !important; }
+/* Contrôleur: FaGamepad */
+:root:root .uhMC-cx3wOw- path[d^='M31.5,9.6c-0.3-0.3-0.7-0.6-1.1-1V8.4'] {
+  d: path('M480.07 96H160a160 160 0 1 0 114.24 272h91.52A160 160 0 1 0 480.07 96zM248 268a12 12 0 0 1-12 12h-52v52a12 12 0 0 1-12 12h-24a12 12 0 0 1-12-12v-52H84a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12h52v-52a12 12 0 0 1 12-12h24a12 12 0 0 1 12 12v52h52a12 12 0 0 1 12 12zm216 76a40 40 0 1 1 40-40 40 40 0 0 1-40 40zm64-96a40 40 0 1 1 40-40 40 40 0 0 1-40 40z');
+  transform: translate(1.8px, 5.04px) scale(0.050625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M31.5,9.6c-0.3-0.3-0.7-0.6-1.1-1V8.4'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M31.5,9.6c-0.3-0.3-0.7-0.6-1.1-1V8.4'] ~ svg { display: none !important; }
+/* Clavier: FaKeyboard */
+:root:root .uhMC-cx3wOw- path[d^='M2 9H34V27H2V9ZM5 13H7V15H5V13ZM7 21'] {
+  d: path('M528 448H48c-26.51 0-48-21.49-48-48V112c0-26.51 21.49-48 48-48h480c26.51 0 48 21.49 48 48v288c0 26.51-21.49 48-48 48zM128 180v-40c0-6.627-5.373-12-12-12H76c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12zm96 0v-40c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12zm96 0v-40c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12zm96 0v-40c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12zm96 0v-40c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12zm-336 96v-40c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12zm96 0v-40c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12zm96 0v-40c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12zm96 0v-40c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12zm-336 96v-40c0-6.627-5.373-12-12-12H76c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12zm288 0v-40c0-6.627-5.373-12-12-12H172c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h232c6.627 0 12-5.373 12-12zm96 0v-40c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12z');
+  transform: translate(1.8px, 3.6px) scale(0.05625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M2 9H34V27H2V9ZM5 13H7V15H5V13ZM7 21'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M2 9H34V27H2V9ZM5 13H7V15H5V13ZM7 21'] ~ svg { display: none !important; }
+/* Personnalisation: FaPalette */
+:root:root .uhMC-cx3wOw- path[d^='M10 36.0498H26C26 33.9281 25.1571 31.893'] {
+  d: path('M204.3 5C104.9 24.4 24.8 104.3 5.2 203.4c-37 187 131.7 326.4 258.8 306.7 41.2-6.4 61.4-54.6 42.5-91.7-23.1-45.4 9.9-98.4 60.9-98.4h79.7c35.8 0 64.8-29.6 64.9-65.3C511.5 97.1 368.1-26.9 204.3 5zM96 320c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm32-128c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm128-64c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm128 64c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32z');
+  transform: translate(1.8px, 1.8px) scale(0.063281); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M10 36.0498H26C26 33.9281 25.1571 31.893'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M10 36.0498H26C26 33.9281 25.1571 31.893'] ~ svg { display: none !important; }
+/* Accessibilité: FaUniversalAccess */
+:root:root .uhMC-cx3wOw- path[d^='m600 60c-298.03 0-540 241.97-540 540'] {
+  d: path('M256 48c114.953 0 208 93.029 208 208 0 114.953-93.029 208-208 208-114.953 0-208-93.029-208-208 0-114.953 93.029-208 208-208m0-40C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 56C149.961 64 64 149.961 64 256s85.961 192 192 192 192-85.961 192-192S362.039 64 256 64zm0 44c19.882 0 36 16.118 36 36s-16.118 36-36 36-36-16.118-36-36 16.118-36 36-36zm117.741 98.023c-28.712 6.779-55.511 12.748-82.14 15.807.851 101.023 12.306 123.052 25.037 155.621 3.617 9.26-.957 19.698-10.217 23.315-9.261 3.617-19.699-.957-23.316-10.217-8.705-22.308-17.086-40.636-22.261-78.549h-9.686c-5.167 37.851-13.534 56.208-22.262 78.549-3.615 9.255-14.05 13.836-23.315 10.217-9.26-3.617-13.834-14.056-10.217-23.315 12.713-32.541 24.185-54.541 25.037-155.621-26.629-3.058-53.428-9.027-82.141-15.807-8.6-2.031-13.926-10.648-11.895-19.249s10.647-13.926 19.249-11.895c96.686 22.829 124.283 22.783 220.775 0 8.599-2.03 17.218 3.294 19.249 11.895 2.029 8.601-3.297 17.219-11.897 19.249z');
+  transform: translate(60.0px, 60.0px) scale(2.109375); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='m600 60c-298.03 0-540 241.97-540 540'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='m600 60c-298.03 0-540 241.97-540 540'] ~ svg { display: none !important; }
+/* Sécurité: FaLock */
+:root:root .uhMC-cx3wOw- path[d^='M26 16V10C26 7.87827 25.1571 5.84344'] {
+  d: path('M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z');
+  transform: translate(3.825px, 1.8px) scale(0.063281); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M26 16V10C26 7.87827 25.1571 5.84344'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M26 16V10C26 7.87827 25.1571 5.84344'] ~ svg { display: none !important; }
+/* Notifications: FaBell */
+:root:root .uhMC-cx3wOw- path[d^='M5.37033 3.07108C6.74074 2.15541 8.3'] {
+  d: path('M224 512c35.32 0 63.97-28.65 63.97-64H160.03c0 35.35 28.65 64 63.97 64zm215.39-149.71c-19.32-20.76-55.47-51.99-55.47-154.29 0-77.7-54.48-139.9-127.94-155.16V32c0-17.67-14.32-32-31.98-32s-31.98 14.33-31.98 32v20.84C118.56 68.1 64.08 130.3 64.08 208c0 102.3-36.15 133.53-55.47 154.29-6 6.45-8.66 14.16-8.61 21.71.11 16.4 12.98 32 32.1 32h383.8c19.12 0 32-15.6 32.1-32 .05-7.55-2.61-15.27-8.61-21.71z');
+  transform: translate(2.125px, 1.0px) scale(0.035156); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M5.37033 3.07108C6.74074 2.15541 8.3'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M5.37033 3.07108C6.74074 2.15541 8.3'] ~ svg { display: none !important; }
+/* Contacts et chat: FaUserFriends */
+:root:root .uhMC-cx3wOw- path[d^='M18 26V31H2V26C2 23.8783 2.84285 21.'] {
+  d: path('M192 256c61.9 0 112-50.1 112-112S253.9 32 192 32 80 82.1 80 144s50.1 112 112 112zm76.8 32h-8.3c-20.8 10-43.9 16-68.5 16s-47.6-6-68.5-16h-8.3C51.6 288 0 339.6 0 403.2V432c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48v-28.8c0-63.6-51.6-115.2-115.2-115.2zM480 256c53 0 96-43 96-96s-43-96-96-96-96 43-96 96 43 96 96 96zm48 32h-3.8c-13.9 4.8-28.6 8-44.2 8s-30.3-3.2-44.2-8H432c-20.4 0-39.2 5.9-55.7 15.4 24.4 26.3 39.7 61.2 39.7 99.8v38.4c0 2.2-.5 4.3-.6 6.4H592c26.5 0 48-21.5 48-48 0-61.9-50.1-112-112-112z');
+  transform: translate(1.8px, 5.04px) scale(0.050625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M18 26V31H2V26C2 23.8783 2.84285 21.'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M18 26V31H2V26C2 23.8783 2.84285 21.'] ~ svg { display: none !important; }
+/* Téléchargements: FaDownload */
+:root:root .uhMC-cx3wOw- path[d^='M29 23V27H7V23H2V32H34V23H29Z'] {
+  d: path('M216 0h80c13.3 0 24 10.7 24 24v168h87.7c17.8 0 26.7 21.5 14.1 34.1L269.7 378.3c-7.5 7.5-19.8 7.5-27.3 0L90.1 226.1c-12.6-12.6-3.7-34.1 14.1-34.1H192V24c0-13.3 10.7-24 24-24zm296 376v112c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V376c0-13.3 10.7-24 24-24h146.7l49 49c20.1 20.1 52.5 20.1 72.6 0l49-49H488c13.3 0 24 10.7 24 24zm-124 88c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20zm64 0c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20z');
+  transform: translate(1.8px, 1.8px) scale(0.063281); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M29 23V27H7V23H2V32H34V23H29Z'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M29 23V27H7V23H2V32H34V23H29Z'] ~ svg { display: none !important; }
+/* Cloud: FaCloud */
+:root:root .uhMC-cx3wOw- path[d^='M25.2376 7.0939C26.9019 8.83356 27.8'] {
+  d: path('M537.6 226.6c4.1-10.7 6.4-22.4 6.4-34.6 0-53-43-96-96-96-19.7 0-38.1 6-53.3 16.2C367 64.2 315.3 32 256 32c-88.4 0-160 71.6-160 160 0 2.7.1 5.4.2 8.1C40.2 219.8 0 273.2 0 336c0 79.5 64.5 144 144 144h368c70.7 0 128-57.3 128-128 0-61.9-44-113.6-102.4-125.4z');
+  transform: translate(1.8px, 5.04px) scale(0.050625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M25.2376 7.0939C26.9019 8.83356 27.8'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M25.2376 7.0939C26.9019 8.83356 27.8'] ~ svg { display: none !important; }
+/* En jeu: FaLayerGroup */
+:root:root .uhMC-cx3wOw- path[d^='M27.6606 9H5.44666V22.8569H12.2301C1'] {
+  d: path('M12.41 148.02l232.94 105.67c6.8 3.09 14.49 3.09 21.29 0l232.94-105.67c16.55-7.51 16.55-32.52 0-40.03L266.65 2.31a25.607 25.607 0 0 0-21.29 0L12.41 107.98c-16.55 7.51-16.55 32.53 0 40.04zm487.18 88.28l-58.09-26.33-161.64 73.27c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.51 209.97l-58.1 26.33c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 276.3c16.55-7.5 16.55-32.5 0-40zm0 127.8l-57.87-26.23-161.86 73.37c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.29 337.87 12.41 364.1c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 404.1c16.55-7.5 16.55-32.5 0-40z');
+  transform: translate(1.8px, 1.8px) scale(0.063281); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M27.6606 9H5.44666V22.8569H12.2301C1'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M27.6606 9H5.44666V22.8569H12.2301C1'] ~ svg { display: none !important; }
+/* Compatibilité: FaWrench */
+:root:root .uhMC-cx3wOw- path[d^='M17.974 3C10.0808 3 3.61438 9.07573'] {
+  d: path('M507.73 109.1c-2.24-9.03-13.54-12.09-20.12-5.51l-74.36 74.36-67.88-11.31-11.31-67.88 74.36-74.36c6.62-6.62 3.43-17.9-5.66-20.16-47.38-11.74-99.55.91-136.58 37.93-39.64 39.64-50.55 97.1-34.05 147.2L18.74 402.76c-24.99 24.99-24.99 65.51 0 90.5 24.99 24.99 65.51 24.99 90.5 0l213.21-213.21c50.12 16.71 107.47 5.68 147.37-34.22 37.07-37.07 49.7-89.32 37.91-136.73zM64 472c-13.25 0-24-10.75-24-24 0-13.26 10.75-24 24-24s24 10.74 24 24c0 13.25-10.75 24-24 24z');
+  transform: translate(1.8px, 1.8px) scale(0.063281); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M17.974 3C10.0808 3 3.61438 9.07573'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M17.974 3C10.0808 3 3.61438 9.07573'] ~ svg { display: none !important; }
+/* Famille: FaUsers */
+:root:root .uhMC-cx3wOw- path[d^='M11.73 23C9.35238 24.6447 7.71785 27'] {
+  d: path('M96 224c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm448 0c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm32 32h-64c-17.6 0-33.5 7.1-45.1 18.6 40.3 22.1 68.9 62 75.1 109.4h66c17.7 0 32-14.3 32-32v-32c0-35.3-28.7-64-64-64zm-256 0c61.9 0 112-50.1 112-112S381.9 32 320 32 208 82.1 208 144s50.1 112 112 112zm76.8 32h-8.3c-20.8 10-43.9 16-68.5 16s-47.6-6-68.5-16h-8.3C179.6 288 128 339.6 128 403.2V432c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48v-28.8c0-63.6-51.6-115.2-115.2-115.2zm-223.7-13.4C161.5 263.1 145.6 256 128 256H64c-35.3 0-64 28.7-64 64v32c0 17.7 14.3 32 32 32h65.9c6.3-47.4 34.9-87.3 75.2-109.4z');
+  transform: translate(1.8px, 5.04px) scale(0.050625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M11.73 23C9.35238 24.6447 7.71785 27'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M11.73 23C9.35238 24.6447 7.71785 27'] ~ svg { display: none !important; }
+/* Remote Play: FaBroadcastTower */
+:root:root .uhMC-cx3wOw- path[d^='M34 6V30H17V26H30V10H6V15H2V6H34ZM2'] {
+  d: path('M150.94 192h33.73c11.01 0 18.61-10.83 14.86-21.18-4.93-13.58-7.55-27.98-7.55-42.82s2.62-29.24 7.55-42.82C203.29 74.83 195.68 64 184.67 64h-33.73c-7.01 0-13.46 4.49-15.41 11.23C130.64 92.21 128 109.88 128 128c0 18.12 2.64 35.79 7.54 52.76 1.94 6.74 8.39 11.24 15.4 11.24zM89.92 23.34C95.56 12.72 87.97 0 75.96 0H40.63c-6.27 0-12.14 3.59-14.74 9.31C9.4 45.54 0 85.65 0 128c0 24.75 3.12 68.33 26.69 118.86 2.62 5.63 8.42 9.14 14.61 9.14h34.84c12.02 0 19.61-12.74 13.95-23.37-49.78-93.32-16.71-178.15-.17-209.29zM614.06 9.29C611.46 3.58 605.6 0 599.33 0h-35.42c-11.98 0-19.66 12.66-14.02 23.25 18.27 34.29 48.42 119.42.28 209.23-5.72 10.68 1.8 23.52 13.91 23.52h35.23c6.27 0 12.13-3.58 14.73-9.29C630.57 210.48 640 170.36 640 128s-9.42-82.48-25.94-118.71zM489.06 64h-33.73c-11.01 0-18.61 10.83-14.86 21.18 4.93 13.58 7.55 27.98 7.55 42.82s-2.62 29.24-7.55 42.82c-3.76 10.35 3.85 21.18 14.86 21.18h33.73c7.02 0 13.46-4.49 15.41-11.24 4.9-16.97 7.53-34.64 7.53-52.76 0-18.12-2.64-35.79-7.54-52.76-1.94-6.75-8.39-11.24-15.4-11.24zm-116.3 100.12c7.05-10.29 11.2-22.71 11.2-36.12 0-35.35-28.63-64-63.96-64-35.32 0-63.96 28.65-63.96 64 0 13.41 4.15 25.83 11.2 36.12l-130.5 313.41c-3.4 8.15.46 17.52 8.61 20.92l29.51 12.31c8.15 3.4 17.52-.46 20.91-8.61L244.96 384h150.07l49.2 118.15c3.4 8.16 12.76 12.01 20.91 8.61l29.51-12.31c8.15-3.4 12-12.77 8.61-20.92l-130.5-313.41zM271.62 320L320 203.81 368.38 320h-96.76z');
+  transform: translate(1.8px, 5.04px) scale(0.050625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M34 6V30H17V26H30V10H6V15H2V6H34ZM2'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M34 6V30H17V26H30V10H6V15H2V6H34ZM2'] ~ svg { display: none !important; }
+/* Enreg. de parties: FaVideo */
+:root:root .uhMC-cx3wOw- path[d^='M35 3H1V33H35V3ZM31.9347 21.0462L31.'] {
+  d: path('M336.2 64H47.8C21.4 64 0 85.4 0 111.8v288.4C0 426.6 21.4 448 47.8 448h288.4c26.4 0 47.8-21.4 47.8-47.8V111.8c0-26.4-21.4-47.8-47.8-47.8zm189.4 37.7L416 177.3v157.4l109.6 75.5c21.2 14.6 50.4-.3 50.4-25.8V127.5c0-25.4-29.1-40.4-50.4-25.8z');
+  transform: translate(1.8px, 3.6px) scale(0.05625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M35 3H1V33H35V3ZM31.9347 21.0462L31.'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M35 3H1V33H35V3ZM31.9347 21.0462L31.'] ~ svg { display: none !important; }
+/* Accueil: FaHome */
+:root:root .uhMC-cx3wOw- path[d^='M32 15V32H22V22H14V32H4V15L18 3L32 15Z'] {
+  d: path('M280.37 148.26L96 300.11V464a16 16 0 0 0 16 16l112.06-.29a16 16 0 0 0 15.92-16V368a16 16 0 0 1 16-16h64a16 16 0 0 1 16 16v95.64a16 16 0 0 0 16 16.05L464 480a16 16 0 0 0 16-16V300L295.67 148.26a12.19 12.19 0 0 0-15.3 0zM571.6 251.47L488 182.56V44.05a12 12 0 0 0-12-12h-56a12 12 0 0 0-12 12v72.61L318.47 43a48 48 0 0 0-61 0L4.34 251.47a12 12 0 0 0-1.6 16.9l25.5 31A12 12 0 0 0 45.15 301l235.22-193.74a12.19 12.19 0 0 1 15.3 0L530.9 301a12 12 0 0 0 16.9-1.6l25.5-31a12 12 0 0 0-1.7-16.93z');
+  transform: translate(1.8px, 3.6px) scale(0.05625); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M32 15V32H22V22H14V32H4V15L18 3L32 15Z'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M32 15V32H22V22H14V32H4V15L18 3L32 15Z'] ~ svg { display: none !important; }
+/* Bibliothèque: FaThLarge */
+:root:root .uhMC-cx3wOw- path[d='M16 4H4V16H16V4Z'] {
+  d: path('M296 32h192c13.255 0 24 10.745 24 24v160c0 13.255-10.745 24-24 24H296c-13.255 0-24-10.745-24-24V56c0-13.255 10.745-24 24-24zm-80 0H24C10.745 32 0 42.745 0 56v160c0 13.255 10.745 24 24 24h192c13.255 0 24-10.745 24-24V56c0-13.255-10.745-24-24-24zM0 296v160c0 13.255 10.745 24 24 24h192c13.255 0 24-10.745 24-24V296c0-13.255-10.745-24-24-24H24c-13.255 0-24 10.745-24 24zm296 184h192c13.255 0 24-10.745 24-24V296c0-13.255-10.745-24-24-24H296c-13.255 0-24 10.745-24 24v160c0 13.255 10.745 24 24 24z');
+  transform: translate(1.8px, 1.8px) scale(0.063281); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d='M16 4H4V16H16V4Z'] ~ path,
+:root:root .uhMC-cx3wOw- path[d='M16 4H4V16H16V4Z'] ~ svg { display: none !important; }
+/* Magasin: FaStore */
+:root:root .uhMC-cx3wOw- path[d^='M33.63 8.05005L30.11 20.81C29.9416 2'] {
+  d: path('M602 118.6L537.1 15C531.3 5.7 521 0 510 0H106C95 0 84.7 5.7 78.9 15L14 118.6c-33.5 53.5-3.8 127.9 58.8 136.4 4.5.6 9.1.9 13.7.9 29.6 0 55.8-13 73.8-33.1 18 20.1 44.3 33.1 73.8 33.1 29.6 0 55.8-13 73.8-33.1 18 20.1 44.3 33.1 73.8 33.1 29.6 0 55.8-13 73.8-33.1 18.1 20.1 44.3 33.1 73.8 33.1 4.7 0 9.2-.3 13.7-.9 62.8-8.4 92.6-82.8 59-136.4zM529.5 288c-10 0-19.9-1.5-29.5-3.8V384H116v-99.8c-9.6 2.2-19.5 3.8-29.5 3.8-6 0-12.1-.4-18-1.2-5.6-.8-11.1-2.1-16.4-3.6V480c0 17.7 14.3 32 32 32h448c17.7 0 32-14.3 32-32V283.2c-5.4 1.6-10.8 2.9-16.4 3.6-6.1.8-12.1 1.2-18.2 1.2z');
+  transform: translate(1.8px, 4.535px) scale(0.052597); transform-origin: 0 0; transform-box: view-box;
+  fill: currentColor !important; fill-rule: nonzero; stroke: none !important; opacity: 1;
+}
+:root:root .uhMC-cx3wOw- path[d^='M33.63 8.05005L30.11 20.81C29.9416 2'] ~ path,
+:root:root .uhMC-cx3wOw- path[d^='M33.63 8.05005L30.11 20.81C29.9416 2'] ~ svg { display: none !important; }

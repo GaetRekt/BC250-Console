@@ -1,0 +1,16 @@
+/* BC250 Nova 3.1.0 — nova-toast-style-glass.css.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* BC250 Nova — option « Style des notifications », value « Verre sans flou » (theme.json, patches). Injected on its
+   own, only when that value is chosen, into the toasts window and Big Picture. The page or the game shows a little
+   through the bubble: an ink at 82 %, as the « Menu translucide », under which the words stay read on a white picture; a
+   lighter edge, no backdrop-filter (a blur over a game costs every frame). Achievement Customizer's card takes the
+   same ink. */
+:root:root {
+  --cn-toast-bg: color-mix(in srgb, var(--cx-ink) 82%, transparent);
+  --cn-toast-line: color-mix(in srgb, var(--cx-text) 22%, transparent);
+}
+.bEkR8GP-ayA- > .ac-toast:not(.ac-preview) .ac-card {
+  background: color-mix(in srgb, var(--cx-ink) 82%, transparent);
+}

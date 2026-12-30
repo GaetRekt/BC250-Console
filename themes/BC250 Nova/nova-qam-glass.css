@@ -1,0 +1,23 @@
+/* BC250 Nova 3.1.0 — nova-qam-glass.css.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* BC250 Nova — option « Menu translucide », second file (off by default; injected in the Big Picture window only).
+   The real blur behind the quick access menu.
+   A backdrop-filter in the menu's own window blurs nothing: that window's page is transparent, and gamescope composes the
+   Steam page and the game apart (see nova-qam-translucent.css). Steam itself, though, draws a pane of glass in the Big
+   Picture window behind its menus: backgroundglass_BackgroundGlass, made backgroundglass_Visible while the quick access
+   menu or the Steam menu is open on a Steam page, carrying a backdrop blur of 8 px (backgroundglass_Blur). Nova removes
+   that blur (bigpicture.css). With the option on, it comes back, only on the visible pane, at Steam's own 8 px: the home,
+   the library or any Steam page is blurred behind the menu (and seen through the translucent panel); a still home costs
+   nothing more.
+   Over a game Steam does not show its glass at all (the pane stays without « Visible »), so the game is never blurred and
+   nothing more is drawn.
+   This is the only file allowed a backdrop blur, of 8 px at most. « html:root » and the two classes outweigh
+   bigpicture.css's « :root backgroundglass_Blur » whatever order CSS Loader injects the files in. Steam's dark tint
+   (backgroundglass_DrawBackground) stays off. */
+
+html:root .qvzarh029jY-.halRySDxfH4- {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}

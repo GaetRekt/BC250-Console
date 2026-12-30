@@ -1,0 +1,235 @@
+/* BC250 Nova 3.1.0 — nova-qam.css: the panels of the quick access menu, Steam's and Decky's.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* BC250 Nova — every panel of the quick access menu, Steam's and Decky's alike, in one look: ink ground, sober section
+   titles, airy rows, accent toggles, pill buttons, text of 15 px at least, accent focus.
+   Decky's components (PanelSection, Field, ButtonItem, ToggleField, SliderField, DropdownItem) are Steam's own, found in
+   Steam's modules: they carry the same classes as Quick Settings or Performance. So these rules dress Steam's tabs,
+   Decky's list and every plugin panel with one look.
+   Everything is scoped to the menu's tab contents (quickaccessmenu_TabGroupPanel): the Settings page and full-screen
+   pages are untouched. The rules that paint a row or a button skip the companion plugins' own elements (classes cx-*,
+   gd-*, md-*, nh-*) and DeckyHub's (deckyhub-*, dh-*): their own rules stay first. No blur, no animation. */
+
+/* ---------- The ground: ink instead of black ---------- */
+/* Transparency, Shadows & More paints the panel and its title black (« QAM Background: black »). */
+:root .rh1qtZZfYpM- { background: var(--cx-ink) !important; }
+:root .ldDpFgRYF7Q- {
+  background: var(--cx-ink) !important;
+  box-shadow: 0 0 7px 12px var(--cx-ink) !important;
+  color: var(--cx-text);
+  font-family: inherit;
+}
+
+/* ---------- The tab rail: takes over « Button Styled QAM » (Leozito) ---------- */
+/* Each tab a round button; the open tab in soft accent, the tab with the focus in the accent (below, after the open one, so
+   that a tab both open and focused is accent). Button Styled QAM's two layout fixes are kept as they were. */
+:root .TjZx2D7-FNc- {
+  margin: 3px;
+  height: fit-content;
+  border-radius: 999px !important;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: transparent;
+  color: var(--cx-text);
+}
+:root .TjZx2D7-FNc-.B6ml0O2d8aA- {
+  background: color-mix(in srgb, var(--cx-accent) 18%, transparent) !important;
+  color: var(--cx-accent) !important;
+}
+:root .TjZx2D7-FNc-.gpfocus {
+  background: var(--cx-accent) !important;
+  color: var(--cx-on-accent) !important;
+}
+:root .vAH3wKorak0- { transform: translateX(500px); }
+/* Opaque ink and a hairline: Steam's half-transparent black (rgba(0,0,0,.5)) lets a light picture behind the menu show
+   through the rail's icons. */
+:root .l4IWPS38dy4- {
+  background: var(--cx-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--cx-line) !important;
+  padding: 6px 0 !important;
+}
+/* A panel's last row ran under the button legend: 56 px of room at the end of the scroll, and the last 24 px fade out. */
+:root .n-PUfsImslU- {
+  padding-bottom: 56px !important;
+  box-sizing: border-box;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent 100%);
+}
+:root .YZfb6ARmfIo- { margin-left: 54px !important; max-width: 300px !important; }
+
+/* ---------- Section titles: sober, in the dim colour, no forced capitals ---------- */
+:root .n-PUfsImslU- ._9wgVBRkm6zw- {
+  font-family: inherit;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--cx-dim);
+}
+
+/* ---------- Rows: a little more air, round corners for the focus ---------- */
+:root .n-PUfsImslU- .kwxrGJQL5-4-:not(:is([class^="cx-"], [class*=" cx-"], [class^="gd-"], [class*=" gd-"], [class^="md-"], [class*=" md-"], [class^="nh-"], [class*=" nh-"], [class*="deckyhub"], [class^="dh-"], [class*=" dh-"])) {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-radius: var(--cx-radius);
+}
+/* The row that has the focus: a soft accent ground under the accent edge Nova already draws (nova-qam-base.css). */
+:root .n-PUfsImslU- .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus {
+  background: var(--cx-surface-focus) !important;
+  animation: none;
+}
+:root .n-PUfsImslU- .ApdBYSq-TZo- { color: var(--cx-text); }
+/* Descriptions: 12 px in Steam, 15 px here (13 px reads too small from the sofa), in the dim colour. */
+:root .n-PUfsImslU- ._7IQ7dO6JJsQ- {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--cx-dim);
+}
+/* Separators, where a theme still shows them: Nova's hairline. */
+:root .n-PUfsImslU- .PZj-hOZa3Q8- { background: var(--cx-line); }
+
+/* ---------- Buttons: pills on ink glass; the focus stays Nova's accent (nova-qam-base.css) ---------- */
+/* A fixed 20 px radius rather than 999 px. A one-line button (28 to 40 px high) is still a pill, the radius being capped
+   at half its height; a button that holds a card (a picture, a title and a price) stays a rectangle with rounded corners
+   instead of an oval. */
+:root .n-PUfsImslU- .VCubv9Yx4Q0-.DialogButton:enabled:not(:is([class^="cx-"], [class*=" cx-"], [class^="gd-"], [class*=" gd-"], [class^="md-"], [class*=" md-"], [class^="nh-"], [class*=" nh-"], [class*="deckyhub"], [class^="dh-"], [class*=" dh-"])) {
+  background: color-mix(in srgb, var(--cx-raised) 94%, transparent);
+  color: var(--cx-text);
+  box-shadow: inset 0 0 0 1px var(--cx-line);
+  border-radius: 20px !important;
+}
+/* Drop-down lists (DropdownItem): the same pill, accent with the focus. */
+:root .n-PUfsImslU- .NpNHKlakUCs-:not(.gpfocus) {
+  background: color-mix(in srgb, var(--cx-raised) 94%, transparent) !important;
+  color: var(--cx-text) !important;
+  box-shadow: inset 0 0 0 1px var(--cx-line) !important;
+  border-radius: 999px !important;
+}
+:root .n-PUfsImslU- .NpNHKlakUCs-.gpfocus {
+  background: var(--cx-accent) !important;
+  color: var(--cx-on-accent) !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+}
+
+/* ---------- Sliders: notch labels at 15 px (10 px in Steam); handle and track are already accent ---------- */
+:root .n-PUfsImslU- .lIytNTWn4Pk- { font-size: 15px; }
+/* In sentence case (Steam writes them in capitals: « DÉSACTIVÉ », « LINÉAIRE »), without letter spacing. Steam centres
+   each label under its notch; at 15 px the first one of a slider whose ends are not aligned (the performance overlay's
+   « désactivé », 66 px under a 24 px notch at the panel's edge) would go past the panel and be cut on the left.
+   The first label starts at its notch, the last one ends at its notch, as Steam does for its « AlignToEnds » sliders;
+   both reach 12 px into the panel's 16 px margin, and the labels are semi-bold (Steam: bold), so that « Désactivé » keeps a
+   gap before « 1 » and « Extension » before « Rempli ». */
+:root .n-PUfsImslU- .lIytNTWn4Pk- { text-transform: none !important; letter-spacing: 0 !important; font-weight: 500; }
+:root .n-PUfsImslU- .lIytNTWn4Pk-::first-letter { text-transform: uppercase; }
+:root .n-PUfsImslU- .yUOhceFAk-c-:first-child:not(:last-child) .lIytNTWn4Pk- { align-self: flex-start; text-align: start; margin-inline-start: -12px; }
+:root .n-PUfsImslU- .yUOhceFAk-c-:last-child:not(:first-child) .lIytNTWn4Pk- { align-self: flex-end; text-align: end; margin-inline-end: -12px; }
+
+/* ---------- Decky's tab: the list of plugins ---------- */
+/* Decky draws each plugin as a button whose content is « display: flex; justify-content: space-between »: the icon at
+   the left edge, the name pushed to the right edge. A list instead: icon and name together at the left, rows without
+   a pill, the focus in the accent. (Decky's tab is Steam's tab 999; a plugin's panel opens in the same tab and keeps the
+   buttons above.) A row is known by the two halves of its inline style, « align-items: center » and « justify-content:
+   space-between » (Decky's frontend, PluginView): a plugin's own button whose content is only spaced out keeps its look
+   when its panel opens in the same tab. */
+:root #quickaccess_content_999 .kwxrGJQL5-4-:has(.DialogButton > div[style*="space-between"][style*="align-items: center"]) {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+:root #quickaccess_content_999 .DialogButton:has(> div[style*="space-between"][style*="align-items: center"]) {
+  text-align: left;
+  padding: 10px 16px;
+  border-radius: var(--cx-radius) !important;
+  font-weight: 500;
+}
+:root #quickaccess_content_999 .DialogButton:enabled:not(.gpfocus):has(> div[style*="space-between"][style*="align-items: center"]) {
+  background: transparent;
+  box-shadow: none;
+}
+:root #quickaccess_content_999 .DialogButton > div[style*="space-between"][style*="align-items: center"] {
+  justify-content: flex-start !important;
+  gap: 14px;
+}
+:root #quickaccess_content_999 .DialogButton > div[style*="space-between"][style*="align-items: center"] > :first-child {
+  flex: 0 0 auto;
+  min-width: 22px;
+}
+:root #quickaccess_content_999 .DialogButton > div[style*="space-between"][style*="align-items: center"] > div:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Notifications tab: cards, 15 px at least (Steam: 11 and 12 px) ---------- */
+:root .n-PUfsImslU- .RnMkym4YLbk-,
+:root .n-PUfsImslU- .TGHZjszXouA-,
+:root .n-PUfsImslU- .nvOZwARKtWQ- {
+  border-radius: var(--cx-radius);
+  background: var(--cx-surface);
+}
+:root .n-PUfsImslU- ._1kAI3Rhcm7A- > * + * { margin-top: 8px; }
+:root .n-PUfsImslU- .RnMkym4YLbk-.gpfocus,
+:root .n-PUfsImslU- .TGHZjszXouA-.gpfocus,
+:root .n-PUfsImslU- .nvOZwARKtWQ-.gpfocus {
+  background: var(--cx-surface-focus) !important;
+  box-shadow: inset 0 0 0 2px var(--cx-accent) !important;
+}
+:root .n-PUfsImslU- .RZ1644uUH-k-,
+:root .n-PUfsImslU- .YhW9H-T-Hto- {
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;   /* At 15 px a long title wraps instead of ending in « … » */
+}
+:root .n-PUfsImslU- .Bjo0C78cH84-,
+:root .n-PUfsImslU- .Tsqe-IRSzGI-,
+:root .n-PUfsImslU- .U4OrKF97H8g-,
+:root .n-PUfsImslU- .uxNRiRH0W-8-,
+:root .n-PUfsImslU- .ts49d7c2wyQ-,
+:root .n-PUfsImslU- ._6e5Lw2oBEA8-,
+:root .n-PUfsImslU- ._4wHdhfSncuQ- {
+  font-size: 15px;
+  white-space: normal;   /* Wraps instead of ending in « … » (Steam keeps its own limit of lines) */
+}
+:root .n-PUfsImslU- .U4OrKF97H8g-,
+:root .n-PUfsImslU- ._6e5Lw2oBEA8- { color: var(--cx-dim); }
+
+/* ---------- Performance tab: the profile line at 15 px (12 px in Steam) ---------- */
+:root .n-PUfsImslU- .Lmmp4NnNW1s- .DnlJfaF8AAs- { font-size: 15px; }
+/* At 15 px on Steam's 16 px line, the profile line's descenders would go 2 px past its box (« Profil par défaut
+   utilisé »): 20 px lines. The section title above it (« PARAMÈTRES DES PERFORMANCES ») in sentence case, without
+   letter spacing. */
+:root .n-PUfsImslU- .Lmmp4NnNW1s- .DnlJfaF8AAs- { line-height: 20px; }
+:root .n-PUfsImslU- .x5JNDi1xGVU- .DnlJfaF8AAs- { text-transform: none !important; letter-spacing: 0 !important; }
+
+/* ---------- Friends tab: presence and recent chats at 15 px (9 to 12 px in Steam); the rest is nova-friends.css ---------- */
+:root .n-PUfsImslU-.tab_Friends .KzNkmPbkAaI-,
+:root .n-PUfsImslU-.tab_Friends .-hP87MF7jxs- { font-size: 15px; }
+:root .n-PUfsImslU-.tab_Friends .W-2Wg0muHc0- .lastChatMessage { font-size: 15px; }
+
+/* ---------- DeckyHub's « Expérimental » style in the theme's colours ---------- */
+/* Its panel draws a blue-to-violet gradient (hero, figure, « Mises à jour » button) and blue icons. Its layout stays;
+   only its colours and the tiles' rounding follow the theme. */
+:root .dh-exp-qam-hero { background: color-mix(in srgb, var(--cx-ink) 74%, transparent) !important; border: 1px solid var(--cx-line) !important; }
+:root .dh-exp-gradient-text { background: none !important; -webkit-text-fill-color: var(--cx-accent) !important; color: var(--cx-accent) !important; }
+:root .dh-exp-qam-hero span[style*="gradient"] { background: color-mix(in srgb, var(--cx-accent) 18%, transparent) !important; }
+:root .dh-exp-qam-hero .DialogButton { background: var(--cx-accent) !important; color: var(--cx-on-accent) !important; }
+:root .dh-exp-qam-hero .DialogButton svg { color: var(--cx-on-accent) !important; fill: currentColor !important; }
+:root .dh-exp-tile { border-radius: 16px !important; }
+:root .dh-exp-tile svg { color: var(--cx-accent) !important; }
+:root .n-PUfsImslU- .dh-exp-tile .VCubv9Yx4Q0-.DialogButton.DialogButton:enabled,
+:root .n-PUfsImslU- .dh-exp-tile .VCubv9Yx4Q0-.DialogButton.DialogButton:disabled { border-radius: 16px !important; }
+:root .dh-exp-qam-hero span:not([class]) { color: var(--cx-accent) !important; }
+/* DeckyHub's « GitHub rate limit reached » notice, a yellow band at the top of its panel (inline styles, class
+   deckyhub-rate-limit): an ink card with Nova's amber edge, text of 15 px. */
+:root .deckyhub-rate-limit {
+  background: var(--cx-raised) !important;
+  border-left: 3px solid var(--cx-warn) !important;
+  border-radius: var(--cx-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--cx-line) !important;
+  padding: 12px 14px !important;
+}
+:root .deckyhub-rate-limit > strong { color: var(--cx-warn) !important; font-size: 16px; }
+:root .deckyhub-rate-limit > small { color: var(--cx-dim); font-size: 15px; line-height: 21px; }

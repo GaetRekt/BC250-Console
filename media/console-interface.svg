@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 176" width="800" height="176" role="img" aria-labelledby="t d">
+<title id="t">BC250 Nova : palettes</title>
+<desc id="d">Les palettes du thème, chacune sur son encre, son nom dans l'aplat de son accent et, dessous, la teinte de chaque lieu : Escales, Veillée, Craie, Ardoise, Menthe 2026. La première est celle par défaut, entourée de l'anneau de focus.</desc>
+<rect x="9.0" y="9.0" width="156.4" height="158.0" rx="22" fill="none" stroke="#eeebe4" stroke-width="3"/>
+<rect x="14.0" y="14" width="146.4" height="148" rx="18" fill="#0d0c0a"/>
+<rect x="26.0" y="36" width="122.4" height="44" rx="22" fill="#edb067"/>
+<text x="87.2" y="64" text-anchor="middle" fill="#0d0c0a" font-family="Fira Sans,system-ui,Segoe UI,sans-serif" font-weight="600" font-size="17">Escales</text>
+<text x="87.2" y="104" text-anchor="middle" fill="#b4b1aa" font-family="Fira Sans,system-ui,Segoe UI,sans-serif" font-size="15">Waypoints</text>
+<circle cx="32.2" cy="134" r="8" fill="#edb067"/>
+<circle cx="54.2" cy="134" r="8" fill="#8bbff6"/>
+<circle cx="76.2" cy="134" r="8" fill="#f0967f"/>
+<circle cx="98.2" cy="134" r="8" fill="#bfd994"/>
+<circle cx="120.2" cy="134" r="8" fill="#d1a6d8"/>
+<circle cx="142.2" cy="134" r="8" fill="#eeebe4"/>
+<rect x="170.4" y="14" width="146.4" height="148" rx="18" fill="#12100d"/>
+<rect x="182.4" y="36" width="122.4" height="44" rx="22" fill="#e6ad5c"/>
+<text x="243.6" y="64" text-anchor="middle" fill="#12100d" font-family="Fira Sans,system-ui,Segoe UI,sans-serif" font-weight="600" font-size="17">Veillée</text>
+<text x="243.6" y="104" text-anchor="middle" fill="#a6a198" font-family="Fira Sans,system-ui,Segoe UI,sans-serif" font-size="15">Lamplight</text>
+<circle cx="243.6" cy="134" r="8" fill="#e6ad5c"/>
+<rect x="326.8" y="14" width="146.4" height="148" rx="18" fill="#0d0c0a"/>
+<rect x="338.8" y="36" width="122.4" height="44" rx="22" fill="#eeebe4"/>
+<text x="400.0" y="64" text-anchor="middle" fill="#0d0c0a" font-family="Fira Sans,system-ui,Segoe UI,sans-serif" font-weight="600" font-size="17">Craie</text>
+<text x="400.0" y="104" text-anchor="middle" fill="#b4b1aa" font-family="Fira Sans,system-ui,Segoe UI,sans-serif" font-size="15">Chalk</text>
+<circle cx="345.0" cy="134" r="8" fill="#edb067"/>
+<circle cx="367.0" cy="134" r="8" fill="#8bbff6"/>
+<circle cx="389.0" cy="134" r="8" fill="#f0967f"/>
+<circle cx="411.0" cy="134" r="8" fill="#bfd994"/>
+<circle cx="433.0" cy="134" r="8" fill="#d1a6d8"/>
+<circle cx="455.0" cy="134" r="8" fill="#eeebe4"/>
+<rect x="483.2" y="14" width="146.4" height="148" rx="18" fill="#090d10"/>
+<rect x="495.2" y="36" width="122.4" height="44" rx="22" fill="#a1c2df"/>
+<text x="556.4" y="64" text-anchor="middle" fill="#090d10" font-family="Fira Sans,system-ui,Segoe UI,sans-serif" font-weight="600" font-size="17">Ardoise</text>
+<text x="556.4" y="104" text-anchor="middle" fill="#afb5bc" font-family="Fira Sans,system-ui,Segoe UI,sans-serif" font-size="15">Slate</text>
+<circle cx="556.4" cy="134" r="8" fill="#a1c2df"/>
+<rect x="639.6" y="14" width="146.4" height="148" rx="18" fill="#070c11"/>
+<rect x="651.6" y="36" width="122.4" height="44" rx="22" fill="#74efd1"/>
+<text x="712.8" y="64" text-anchor="middle" fill="#032019" font-family="Fira Sans,system-ui,Segoe UI,sans-serif" font-weight="600" font-size="17">Menthe 2026</text>
+<text x="712.8" y="104" text-anchor="middle" fill="#a7b3bb" font-family="Fira Sans,system-ui,Segoe UI,sans-serif" font-size="15">Mint 2026</text>
+<circle cx="712.8" cy="134" r="8" fill="#74efd1"/>
+</svg>

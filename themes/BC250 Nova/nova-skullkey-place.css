@@ -1,0 +1,38 @@
+/* BC250 Nova 3.1.0 — nova-skullkey-place.css: SkullKey named after its place, option « SkullKey sous le nom « Boutiques » ».
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* BC250 Nova — option « SkullKey sous le nom « Boutiques » » (theme.json, patches; off by default: another author's plugin
+   keeps the name its users look for). On, SkullKey is named after its place, as the console's own plugins are. Injected
+   after bigpicture.css, only when the option is on, in Big Picture and in the Steam menu's window. */
+
+/* SkullKey's entry in the Steam menu is labelled with the place it leads to, « Boutiques » (« Stores » in
+   English), as the menu lists places, not products. SkullKey names its entry itself and keeps doing so: only its label is
+   replaced, on screen, by the place's name; the entry, its icon, its route and what A does stay SkullKey's own. It is
+   found by its accessible name, which SkullKey sets to « SkullKey » in every language. The menu's window carries no
+   language, but the menu itself is named in Steam's language (« Menu principal » in French): French there, English for
+   every other language. */
+:root [role="menuitem"][aria-label="SkullKey"] .mD402PM9LNI- { display: none !important; }
+:root [role="menuitem"][aria-label="SkullKey"] ./**/niyvQOS3y0E- .NbIMWHffcxM-::after,
+:root [role="menuitem"][aria-label="SkullKey"] ._84ElDKWnk64- .NbIMWHffcxM-::after { content: "Stores"; }
+:root [role="menu"][aria-label="Menu principal"] [role="menuitem"][aria-label="SkullKey"] ./**/niyvQOS3y0E- .NbIMWHffcxM-::after,
+:root [role="menu"][aria-label="Menu principal"] [role="menuitem"][aria-label="SkullKey"] ._84ElDKWnk64- .NbIMWHffcxM-::after { content: "Boutiques"; }
+
+/* « Boutiques » is drawn in the family of the menu's other places (36-unit grid, 2.6 stroke, round ends, no fill: the
+   icons of Catalogue, Consoles and Salons): a shop front with its awning, in place of SkullKey's skull. SkullKey's icon is
+   a 512-unit Font Awesome path, recognised by the start of its own outline; the shop front is written in 36 units and
+   scaled to it. An icon SkullKey changes is no longer recognised and stays SkullKey's. The same drawing heads its page. */
+:root :where([role="menuitem"][aria-label="SkullKey"]):is(*, .necro-expanded-side > div:first-child) svg[viewBox='0 0 512 512'] > path[d^='M256 0C114.6 0 0 100.3'],
+:root :is(.necro-expanded-side > div:first-child) svg[viewBox='0 0 512 512'] > path[d^='M256 0C114.6 0 0 100.3'] {
+  d: path('M7 6h22l3 8H4l3-8zM4 14a3.5 3.5 0 0 0 7 0a3.5 3.5 0 0 0 7 0a3.5 3.5 0 0 0 7 0a3.5 3.5 0 0 0 7 0M6 17.5V30h24V17.5M15 30v-7h6v7');
+  transform: scale(14.222222); transform-origin: 0 0; transform-box: view-box;
+  fill: none !important; stroke: currentColor !important; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+}
+/* SkullKey's page is titled with the place it is, « Boutiques » (« Stores »), as its entry in the menu: its own name is
+   hidden (font size 0 for the text, the icon keeps its size) and the place's name is written after the icon, in the
+   title's own weight. */
+:root .necro-expanded-side > div:first-child[style*='font-weight: 800'] { font-size: 0 !important; }
+:root .necro-expanded-side > div:first-child[style*='font-weight: 800'] > svg { width: 22px; height: 22px; flex: none; }
+/* The hidden name is still a (zero-wide) item of the title's row: the place's name takes back the second gap. */
+:root .necro-expanded-side > div:first-child[style*='font-weight: 800']::after { content: "Stores"; font-size: 18px; line-height: 1.2; margin-left: -9px; }
+:root:lang(fr) .necro-expanded-side > div:first-child[style*='font-weight: 800']::after { content: "Boutiques"; }

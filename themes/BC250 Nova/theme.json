@@ -1,0 +1,236 @@
+{
+  "name": "BC250 Nova",
+  "display_name": "BC250 Nova · l'interface de la console",
+  "version": "v3.1.0",
+  "author": "Maritime2890",
+  "target": "System-Wide",
+  "description": "Un habillage « console de salon » pour Steam en mode Big Picture : encre graphite, une teinte par lieu (palette Escales par défaut : ambre à l'accueil, bleu dans les magasins, brique dans les vidéos, lichen chez les amis, bruyère dans les consoles, craie dans les réglages), une seule couleur par écran, aucune lueur, textes de 16 px au moins et sans capitales, légende du bas lisible du canapé. Couvre les menus, le menu d'accès rapide et les panneaux des plugins, la bibliothèque, la page d'un jeu, les Réglages de Steam, les fenêtres, le clavier, les amis et la discussion, le magasin et les notifications. Aucun flou par défaut, aucune animation au repos. Options : palette (Escales, Veillée, Craie, Ardoise, Menthe 2026), position, taille et style des notifications, pictogrammes Steam ou PlayStation, Wi-Fi et Bluetooth masqués, SkullKey sous le nom « Boutiques », menu translucide, Réglages de Steam Console ou Classique. Un plugin de la console qui garde l'apparence choisie (section Apparence) l'emporte sur l'option Palette. · A living-room console look for Steam's Big Picture mode: graphite ink, one hue per place, one colour per screen, no glow, text of 16 px at least, a legend you can read from the sofa. Covers the menus, the quick access menu and the plugins' panels, the library, a game's page, Steam's Settings, dialogs, the keyboard, friends and chat, the store and the notifications. The options are named in French; README.en.md gives their meaning.",
+  "manifest_version": 9,
+  "flags": [
+    "REQUIRE_NAV_PATCH"
+  ],
+  "inject": {
+    "bigpicture.css": [
+      "bigpicture",
+      "MainMenu"
+    ],
+    "nova-qam-base.css": [
+      "QuickAccess"
+    ],
+    "nova-friends.css": [
+      "bigpicture",
+      "MainMenu",
+      "QuickAccess"
+    ],
+    "nova-qam.css": [
+      "bigpicture",
+      "MainMenu",
+      "QuickAccess"
+    ],
+    "notifications.css": [
+      "notificationtoasts.*",
+      "bigpicture"
+    ],
+    "store.css": [
+      "store"
+    ]
+  },
+  "patches": {
+    "Palette": {
+      "type": "dropdown",
+      "default": "Escales",
+      "values": {
+        "Escales": {},
+        "Veillée": {
+          "nova-palette-veillee.css": [
+            "bigpicture",
+            "MainMenu",
+            "QuickAccess",
+            "notificationtoasts.*",
+            "store"
+          ]
+        },
+        "Craie": {
+          "nova-palette-craie.css": [
+            "bigpicture",
+            "MainMenu",
+            "QuickAccess",
+            "notificationtoasts.*",
+            "store"
+          ]
+        },
+        "Ardoise": {
+          "nova-palette-ardoise.css": [
+            "bigpicture",
+            "MainMenu",
+            "QuickAccess",
+            "notificationtoasts.*",
+            "store"
+          ]
+        },
+        "Menthe 2026": {
+          "nova-palette-menthe.css": [
+            "bigpicture",
+            "MainMenu",
+            "QuickAccess",
+            "notificationtoasts.*",
+            "store"
+          ]
+        }
+      }
+    },
+    "Position des notifications": {
+      "type": "dropdown",
+      "default": "Haut au centre",
+      "values": {
+        "Haut à gauche": {
+          "nova-toast-pos-top-left.css": [
+            "notificationtoasts.*",
+            "bigpicture"
+          ]
+        },
+        "Haut au centre": {},
+        "Haut à droite": {
+          "nova-toast-pos-top-right.css": [
+            "notificationtoasts.*",
+            "bigpicture"
+          ]
+        },
+        "Bas à gauche": {
+          "nova-toast-pos-bottom-left.css": [
+            "notificationtoasts.*",
+            "bigpicture"
+          ]
+        },
+        "Bas au centre": {
+          "nova-toast-pos-bottom-center.css": [
+            "notificationtoasts.*",
+            "bigpicture"
+          ]
+        },
+        "Bas à droite": {
+          "nova-toast-pos-bottom-right.css": [
+            "notificationtoasts.*",
+            "bigpicture"
+          ]
+        }
+      }
+    },
+    "Taille des notifications": {
+      "type": "dropdown",
+      "default": "Grande",
+      "values": {
+        "Compacte": {
+          "nova-toast-size-compact.css": [
+            "notificationtoasts.*",
+            "bigpicture"
+          ]
+        },
+        "Normale": {},
+        "Grande": {
+          "nova-toast-size-large.css": [
+            "notificationtoasts.*",
+            "bigpicture"
+          ]
+        }
+      }
+    },
+    "Style des notifications": {
+      "type": "dropdown",
+      "default": "Encre",
+      "values": {
+        "Encre": {},
+        "Verre sans flou": {
+          "nova-toast-style-glass.css": [
+            "notificationtoasts.*",
+            "bigpicture"
+          ]
+        },
+        "Accent": {
+          "nova-toast-style-accent.css": [
+            "notificationtoasts.*",
+            "bigpicture"
+          ]
+        },
+        "Sobre": {
+          "nova-toast-style-plain.css": [
+            "notificationtoasts.*",
+            "bigpicture"
+          ]
+        }
+      }
+    },
+    "Pictogrammes": {
+      "type": "dropdown",
+      "default": "Steam",
+      "values": {
+        "Steam": {},
+        "PlayStation": {
+          "nova-playstation-glyphs.css": [
+            "bigpicture",
+            "MainMenu",
+            "QuickAccess"
+          ]
+        }
+      }
+    },
+    "Masquer Wi-Fi, Bluetooth et mode avion": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {
+        "No": {},
+        "Yes": {
+          "nova-qam-radios.css": [
+            "bigpicture",
+            "MainMenu",
+            "QuickAccess"
+          ]
+        }
+      }
+    },
+    "SkullKey sous le nom « Boutiques »": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {
+        "No": {},
+        "Yes": {
+          "nova-skullkey-place.css": [
+            "bigpicture",
+            "MainMenu"
+          ]
+        }
+      }
+    },
+    "Menu translucide": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {
+        "No": {},
+        "Yes": {
+          "nova-qam-translucent.css": [
+            "QuickAccess"
+          ],
+          "nova-qam-glass.css": [
+            "bigpicture"
+          ]
+        }
+      }
+    },
+    "Réglages de Steam": {
+      "type": "dropdown",
+      "default": "Console",
+      "values": {
+        "Console": {
+          "nova-settings-console.css": [
+            "bigpicture"
+          ]
+        },
+        "Classique": {
+          "nova-settings-classic.css": [
+            "bigpicture"
+          ]
+        }
+      }
+    }
+  }
+}

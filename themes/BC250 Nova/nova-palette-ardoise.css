@@ -1,0 +1,22 @@
+/* BC250 Nova 3.1.0 — nova-palette-ardoise.css: option « Palette », the preset
+   « ardoise » of the palettes' table. Custom properties only; :root three times wins over the default
+   palette (:root twice) and gives way to a console plugin's own look (:root four times). */
+:root:root:root {
+  --cx-ink: #090d10;
+  --cx-raised: #151a1f;
+  --cx-surface: rgba(234,237,241,0.06);
+  --cx-surface-focus: #212a31;
+  --cx-line: rgba(234,237,241,0.1);
+  --cx-text: #eaedf1;
+  --cx-dim: #afb5bc;
+  --cx-accent: #a1c2df;
+  --cx-on-accent: #090d10;
+  --cx-place: #a1c2df;
+  --cx-ok: #7ccd8e;
+  --cx-warn: #efd369;
+  --cx-error: #ed756e;
+  --cx-live: #d33a3c;
+  --cx-on-live: #ffffff;
+  --cx-ring: 0 0 0 3px #090d10, 0 0 0 5px #a1c2df;
+  --cx-ring-art: 0 0 0 3px #090d10, 0 0 0 5px #eaedf1;
+}

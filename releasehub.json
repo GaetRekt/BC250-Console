@@ -1,0 +1,14 @@
+{
+  "project": "bc250console",
+  "name": "BC250-Console",
+  "version": "1.12.0",
+  "description": "Thème « console de salon » pour Steam en mode Big Picture (CSS Loader), et son économiseur d'écran · A living-room console theme for Steam's Big Picture mode (CSS Loader), with its screensaver",
+  "tags": [
+    "steamos",
+    "gamescope",
+    "screensaver",
+    "living-room",
+    "decky"
+  ],
+  "website": "https://github.com/GaetRekt/BC250-Console/releases/latest"
+}

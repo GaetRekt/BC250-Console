@@ -1,0 +1,22 @@
+/* BC250 Nova 3.1.0 — nova-palette-menthe.css: option « Palette », the preset
+   « menthe » of the palettes' table. Custom properties only; :root three times wins over the default
+   palette (:root twice) and gives way to a console plugin's own look (:root four times). */
+:root:root:root {
+  --cx-ink: #070c11;
+  --cx-raised: #111820;
+  --cx-surface: rgba(234,242,245,0.06);
+  --cx-surface-focus: #183030;
+  --cx-line: rgba(234,242,245,0.1);
+  --cx-text: #eaf2f5;
+  --cx-dim: #a7b3bb;
+  --cx-accent: #74efd1;
+  --cx-on-accent: #032019;
+  --cx-place: #74efd1;
+  --cx-ok: #5cbe78;
+  --cx-warn: #ffc46b;
+  --cx-error: #ff6b6b;
+  --cx-live: #e0263a;
+  --cx-on-live: #ffffff;
+  --cx-ring: 0 0 0 3px #070c11, 0 0 0 5px #74efd1;
+  --cx-ring-art: 0 0 0 3px #070c11, 0 0 0 5px #eaf2f5;
+}

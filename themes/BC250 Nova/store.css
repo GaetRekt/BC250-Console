@@ -1,0 +1,176 @@
+/* BC250 Nova 3.1.0 — store.css: Steam's Store and Community pages. */
+
+/* ---------- Tokens: colours, sizes, spaces, motion ---------- */
+/* ==========================================================================================================
+   BC250 Nova — a console look for Steam's Big Picture mode. A graphite ink, one hue per place (the palette « Escales »
+   by default, four others as options), no glow; Fira Sans where it is installed. Every motion stays a transform or an
+   opacity change; no blur, no endless animation.
+
+   Colours: one table for the theme and the console's plugins (cx-palettes.json, exported from the plugins' shared
+   palettes.ts). The colour tokens below (--cx-*) are the default palette's, written in by the build; the option
+   « Palette » lays another palette's over them (nova-palette-*.css, :root three times), and a console plugin that keeps
+   the player's look lays it over both (its tag, :root four times). Nova's own names (--nova-*) are drawn from the --cx-*
+   tokens, so that whichever of the three is in force, the theme follows it.
+   ========================================================================================================== */
+:root:root {
+  /* The palette « Escales » (Waypoints), the default: generated from cx-palettes.json. */
+  --cx-ink: #0d0c0a;
+  --cx-raised: #1b1917;
+  --cx-surface: rgba(238,235,228,0.06);
+  --cx-surface-focus: #312619;
+  --cx-line: rgba(238,235,228,0.1);
+  --cx-text: #eeebe4;
+  --cx-dim: #b4b1aa;
+  --cx-accent: #edb067;
+  --cx-on-accent: #0d0c0a;
+  --cx-place: #edb067;
+  --cx-ok: #7ccd8e;
+  --cx-warn: #efd369;
+  --cx-error: #ed756e;
+  --cx-live: #d33a3c;
+  --cx-on-live: #ffffff;
+  --cx-ring: 0 0 0 3px #0d0c0a, 0 0 0 5px #edb067;
+  --cx-ring-art: 0 0 0 3px #0d0c0a, 0 0 0 5px #eeebe4;
+
+  --cx-radius: 14px;
+  --cx-radius-sm: 10px;
+  /* Text of a full-screen page, at Steam's 844 lines (a 1080p output): never under 16 px. Times --cx-text-scale, the
+     « Taille du texte » a companion plugin may set (1, 1.15 or 1.3; never under 1). */
+  --cx-fs-meta: 16px;
+  --cx-fs-body: 18px;
+  --cx-fs-title: 22px;
+  --cx-fs-h1: 32px;
+  --cx-text-scale: 1;
+  /* One scale of spaces, times --cx-density (1, or 0.85 when « Densité » is « Compacte » in a plugin's Appearance). */
+  --cx-space-xs: 4px;
+  --cx-space-s: 8px;
+  --cx-space-m: 12px;
+  --cx-space-l: 16px;
+  --cx-space-xl: 24px;
+  --cx-space-xxl: 32px;
+  --cx-space-page: 48px;
+  --cx-density: 1;
+  /* Motion: only transform and opacity move, for these durations times --cx-motion (1, or 0 under « Animations
+     réduites »): calc(var(--cx-dur-base) * var(--cx-motion)). */
+  --cx-dur-fast: 120ms;
+  --cx-dur-base: 220ms;
+  --cx-dur-slow: 360ms;
+  --cx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cx-motion: 1;
+  /* The widest line of running text: 60 to 65 characters. */
+  --cx-measure: 62ch;
+
+  /* Nova's own names, drawn from the tokens above. --nova-accent is what has the focus; the ring has no glow, and
+     --nova-glow stays a transparent shadow so that a list « ring, glow » remains a valid box-shadow. */
+  --nova-ink: var(--cx-ink);
+  --nova-ink-2: var(--cx-raised);
+  --nova-glass: color-mix(in srgb, var(--cx-ink) 74%, transparent);
+  --nova-glass-hi: color-mix(in srgb, var(--cx-raised) 94%, transparent);
+  --nova-line: var(--cx-line);
+  --nova-text: var(--cx-text);
+  --nova-dim: var(--cx-dim);
+  --nova-accent: var(--cx-accent);
+  --nova-on-accent: var(--cx-on-accent);
+  --nova-accent-soft: color-mix(in srgb, var(--nova-accent) 18%, transparent);
+  --nova-accent-light: color-mix(in srgb, var(--nova-accent) 55%, var(--cx-text));
+  --nova-sun: var(--cx-warn);
+  --nova-ring: 0 0 0 0.36vh var(--nova-accent);
+  --nova-glow: 0 0 0 transparent;
+  --nova-veil: color-mix(in srgb, var(--cx-ink) 72%, transparent);
+
+  /* Older names some companion plugins still read: the same colours. */
+  --nova-mint: var(--nova-accent);
+  --nova-mint-ink: var(--nova-on-accent);
+  --nova-mint-soft: var(--nova-accent-soft);
+  --nova-mint-light: var(--nova-accent-light);
+  --gamedeck-accent: var(--nova-accent);
+  --gamedeck-on-accent: var(--nova-on-accent);
+  --gamedeck-background: var(--cx-raised);
+}
+
+/* ---------- Steam's Store and Community pages ---------- */
+/* BC250 Nova — Steam's Store and Community pages (store.steampowered.com, steamcommunity.com), which Steam shows as
+   web pages inside Big Picture. CSS Loader injects this file by address (target « store »), so it also reaches those
+   sites if they are opened on the desktop: every rule therefore requires html.GamepadMode, the mark Steam puts on these
+   pages in Gaming Mode only. Same approach as the store.css and community.css of « Windows 95 for Deck »: the current
+   store components read colour tokens (--color-greyneutral-1…12, from light to dark, --color-text-light-*, --radius-*)
+   instead of stable class names, so Nova only sets the tokens, the background and the focus.
+   No image, video, avatar, layout or navigation is touched; no blur, no animation. */
+
+html.GamepadMode {
+  /* Steam's grey scale, from the theme's text to its ink, light to dark as in Steam's own palette: it follows the palette
+     (the tokens of this file's first part, or the option « Palette »). */
+  --color-greyneutral-1: var(--cx-text) !important;
+  --color-greyneutral-2: color-mix(in srgb, var(--cx-text) 90%, var(--cx-ink)) !important;
+  --color-greyneutral-3: color-mix(in srgb, var(--cx-text) 77%, var(--cx-ink)) !important;
+  --color-greyneutral-4: color-mix(in srgb, var(--cx-text) 64%, var(--cx-ink)) !important;
+  --color-greyneutral-5: color-mix(in srgb, var(--cx-text) 51%, var(--cx-ink)) !important;
+  --color-greyneutral-6: color-mix(in srgb, var(--cx-text) 39%, var(--cx-ink)) !important;
+  --color-greyneutral-7: color-mix(in srgb, var(--cx-text) 29%, var(--cx-ink)) !important;
+  --color-greyneutral-8: color-mix(in srgb, var(--cx-text) 20%, var(--cx-ink)) !important;
+  --color-greyneutral-9: color-mix(in srgb, var(--cx-text) 13%, var(--cx-ink)) !important;
+  --color-greyneutral-10: color-mix(in srgb, var(--cx-text) 7%, var(--cx-ink)) !important;
+  --color-greyneutral-11: color-mix(in srgb, var(--cx-text) 4%, var(--cx-ink)) !important;
+  --color-greyneutral-12: var(--cx-ink) !important;
+  --color-text-light-title: var(--cx-text) !important;
+  --color-text-light-subtitle: color-mix(in srgb, var(--cx-text) 86%, transparent) !important;
+  --color-text-light-body: color-mix(in srgb, var(--cx-text) 86%, transparent) !important;
+  --color-text-light-description: var(--cx-dim) !important;
+  --color-text-light-note: var(--cx-dim) !important;
+  --radius-sm: 6px !important;
+  --radius-md: 12px !important;
+  --radius-lg: 18px !important;
+}
+
+/* The page and its frame: the ink. */
+html.GamepadMode body { background-color: var(--cx-ink) !important; }
+html.GamepadMode :is(#StoreTemplate, .page_content_ctn, .responsive_page_template_content) { background-color: var(--cx-ink) !important; }
+html.GamepadMode body { font-family: "Fira Sans", "Motiva Sans", Arial, sans-serif; }
+html.GamepadMode :is(button, input, select, textarea) { font-family: "Fira Sans", "Motiva Sans", Arial, sans-serif; }
+
+/* Navigation bars and menus: ink with a hairline. */
+html.GamepadMode :is(nav, [role="navigation"], #store_header, .store_nav, .apphub_sectionTabs) {
+  background: var(--cx-raised) !important;
+  box-shadow: inset 0 -1px 0 var(--cx-line) !important;
+}
+html.GamepadMode :is(.popup_body, .popup_menu, [role="menu"], [role="listbox"]) {
+  background: var(--cx-raised) !important;
+  box-shadow: inset 0 0 0 1px var(--cx-line) !important;
+}
+
+/* The focus: the palette's accent, everywhere. */
+html.GamepadMode :is(.gpfocus, :focus-visible) {
+  outline: 3px solid var(--cx-accent) !important;
+  outline-offset: 2px !important;
+}
+html.GamepadMode :is(button, [role="button"], .DialogButton, .btnv6_blue_hoverfade, .btn_green_steamui, .btn_blue_steamui):is(.gpfocus, :focus-visible) {
+  background: var(--cx-accent) !important;
+  color: var(--cx-on-accent) !important;
+  text-shadow: none !important;
+}
+html.GamepadMode :is(button, [role="button"], .DialogButton, .btnv6_blue_hoverfade, .btn_green_steamui, .btn_blue_steamui):is(.gpfocus, :focus-visible) :is(span, p, small, svg) {
+  color: var(--cx-on-accent) !important;
+  fill: var(--cx-on-accent) !important;
+  background: transparent !important;
+}
+html.GamepadMode :is(.popup_menu_item, [role="menuitem"], [role="option"]):is(.gpfocus, [aria-selected="true"]) {
+  background: color-mix(in srgb, var(--cx-accent) 18%, transparent) !important;
+  color: var(--cx-text) !important;
+}
+
+/* Tabs: the selected one is underlined in the accent, the focused one is accent. */
+html.GamepadMode :is([role="tab"], .apphub_sectionTab):is([aria-selected="true"], .active) { box-shadow: inset 0 -3px 0 var(--cx-accent) !important; }
+html.GamepadMode :is([role="tab"], .apphub_sectionTab).gpfocus { background: var(--cx-accent) !important; color: var(--cx-on-accent) !important; }
+
+/* Fields: an ink pill, accent when it has the focus. */
+html.GamepadMode :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]), textarea, select) {
+  background: var(--cx-surface) !important;
+  color: var(--cx-text) !important;
+  border-color: var(--cx-line) !important;
+}
+html.GamepadMode :is(input, textarea, select):is(.gpfocus, :focus) { box-shadow: inset 0 0 0 2px var(--cx-accent) !important; outline: none !important; }
+html.GamepadMode :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--cx-accent); }
+
+/* No desktop scroll bars. */
+html.GamepadMode { scrollbar-width: none; }
+html.GamepadMode ::-webkit-scrollbar { display: none; }

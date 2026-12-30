@@ -1,0 +1,15 @@
+/* BC250 Nova 3.1.0 — nova-toast-style-accent.css.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* BC250 Nova — option « Style des notifications », value « Accent » (theme.json, patches). Injected on its own, only
+   when that value is chosen, into the toasts window and Big Picture. The bubble with an accent edge of 2 px, the
+   colour of the focus. Achievement Customizer's card takes the accent edge too, except a rare or ultra-rare achievement,
+   which keeps its gold or platinum edge. */
+:root:root {
+  --cn-toast-line: var(--cx-accent);
+  --cn-toast-line-width: 2px;
+}
+.bEkR8GP-ayA- > .ac-toast:not(.ac-preview):not(.ac-rare):not(.ac-ultra) .ac-card {
+  border-color: var(--cx-accent);
+}

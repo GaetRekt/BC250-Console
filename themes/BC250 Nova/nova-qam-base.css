@@ -1,0 +1,1111 @@
+/* BC250 Nova 3.1.0 — nova-qam-base.css: the quick access menu's window: the rules of bigpicture.css that can apply there, each class written alone.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* ---------- Tokens: colours, sizes, spaces, motion ---------- */
+/* ==========================================================================================================
+   BC250 Nova — a console look for Steam's Big Picture mode. A graphite ink, one hue per place (the palette « Escales »
+   by default, four others as options), no glow; Fira Sans where it is installed. Every motion stays a transform or an
+   opacity change; no blur, no endless animation.
+
+   Colours: one table for the theme and the console's plugins (cx-palettes.json, exported from the plugins' shared
+   palettes.ts). The colour tokens below (--cx-*) are the default palette's, written in by the build; the option
+   « Palette » lays another palette's over them (nova-palette-*.css, :root three times), and a console plugin that keeps
+   the player's look lays it over both (its tag, :root four times). Nova's own names (--nova-*) are drawn from the --cx-*
+   tokens, so that whichever of the three is in force, the theme follows it.
+   ========================================================================================================== */
+:root:root {
+  /* The palette « Escales » (Waypoints), the default: generated from cx-palettes.json. */
+  --cx-ink: #0d0c0a;
+  --cx-raised: #1b1917;
+  --cx-surface: rgba(238,235,228,0.06);
+  --cx-surface-focus: #312619;
+  --cx-line: rgba(238,235,228,0.1);
+  --cx-text: #eeebe4;
+  --cx-dim: #b4b1aa;
+  --cx-accent: #edb067;
+  --cx-on-accent: #0d0c0a;
+  --cx-place: #edb067;
+  --cx-ok: #7ccd8e;
+  --cx-warn: #efd369;
+  --cx-error: #ed756e;
+  --cx-live: #d33a3c;
+  --cx-on-live: #ffffff;
+  --cx-ring: 0 0 0 3px #0d0c0a, 0 0 0 5px #edb067;
+  --cx-ring-art: 0 0 0 3px #0d0c0a, 0 0 0 5px #eeebe4;
+
+  --cx-radius: 14px;
+  --cx-radius-sm: 10px;
+  /* Text of a full-screen page, at Steam's 844 lines (a 1080p output): never under 16 px. Times --cx-text-scale, the
+     « Taille du texte » a companion plugin may set (1, 1.15 or 1.3; never under 1). */
+  --cx-fs-meta: 16px;
+  --cx-fs-body: 18px;
+  --cx-fs-title: 22px;
+  --cx-fs-h1: 32px;
+  --cx-text-scale: 1;
+  /* One scale of spaces, times --cx-density (1, or 0.85 when « Densité » is « Compacte » in a plugin's Appearance). */
+  --cx-space-xs: 4px;
+  --cx-space-s: 8px;
+  --cx-space-m: 12px;
+  --cx-space-l: 16px;
+  --cx-space-xl: 24px;
+  --cx-space-xxl: 32px;
+  --cx-space-page: 48px;
+  --cx-density: 1;
+  /* Motion: only transform and opacity move, for these durations times --cx-motion (1, or 0 under « Animations
+     réduites »): calc(var(--cx-dur-base) * var(--cx-motion)). */
+  --cx-dur-fast: 120ms;
+  --cx-dur-base: 220ms;
+  --cx-dur-slow: 360ms;
+  --cx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cx-motion: 1;
+  /* The widest line of running text: 60 to 65 characters. */
+  --cx-measure: 62ch;
+
+  /* Nova's own names, drawn from the tokens above. --nova-accent is what has the focus; the ring has no glow, and
+     --nova-glow stays a transparent shadow so that a list « ring, glow » remains a valid box-shadow. */
+  --nova-ink: var(--cx-ink);
+  --nova-ink-2: var(--cx-raised);
+  --nova-glass: color-mix(in srgb, var(--cx-ink) 74%, transparent);
+  --nova-glass-hi: color-mix(in srgb, var(--cx-raised) 94%, transparent);
+  --nova-line: var(--cx-line);
+  --nova-text: var(--cx-text);
+  --nova-dim: var(--cx-dim);
+  --nova-accent: var(--cx-accent);
+  --nova-on-accent: var(--cx-on-accent);
+  --nova-accent-soft: color-mix(in srgb, var(--nova-accent) 18%, transparent);
+  --nova-accent-light: color-mix(in srgb, var(--nova-accent) 55%, var(--cx-text));
+  --nova-sun: var(--cx-warn);
+  --nova-ring: 0 0 0 0.36vh var(--nova-accent);
+  --nova-glow: 0 0 0 transparent;
+  --nova-veil: color-mix(in srgb, var(--cx-ink) 72%, transparent);
+
+  /* Older names some companion plugins still read: the same colours. */
+  --nova-mint: var(--nova-accent);
+  --nova-mint-ink: var(--nova-on-accent);
+  --nova-mint-soft: var(--nova-accent-soft);
+  --nova-mint-light: var(--nova-accent-light);
+  --gamedeck-accent: var(--nova-accent);
+  --gamedeck-on-accent: var(--nova-on-accent);
+  --gamedeck-background: var(--cx-raised);
+}
+
+/* ---------- Rules taken over from other DeckThemes themes ---------- */
+/* BC250 Nova — what other DeckThemes themes bring (Round, Transparency, Shadows & More, Top Bar Padding, Centered Game
+   Text, Separator Eradicator), rewritten with Nova's values: nothing that moves (no transition, no blinking ring), no rule
+   for Steam's own home. With those themes on, these rules change nothing; with them off, the shapes stay the same.
+   Values: Round at 25 px, Top Bar Padding at 20 px on the sides, profile and clock on the left. */
+
+:root:root {
+  /* Round's « Intensity ». The big surfaces of Steam (menus, panels, covers) keep it; the companion plugins keep
+     --cx-radius (14 px). */
+  --nova-round: 25px;
+}
+
+/* ---------- Round (Leozito): the shapes ---------- */
+/* Dialog buttons, inputs, windows and context menus. */
+:root .DialogInput { border-radius: var(--nova-round); overflow: hidden; }
+:root button.VCubv9Yx4Q0-.DialogButton { border-radius: var(--nova-round); }
+:root .q3pFgCOI2yI- { border-radius: var(--nova-round); }
+:root .ModalPosition_Content > div:not(.ModalPosition_TopBar):not(.ModalPosition_Dismiss) { border-radius: var(--nova-round); }
+/* Jaquettes and collections of the library, and the corner label under a jaquette. */
+
+
+
+
+/* The « not installed » bar under a jaquette, inset like Round's. */
+
+/* The top bar's buttons and the search. */
+:root .b2KPbm3TAf0-.D0YaFv54SdQ- {
+  border-radius: var(--nova-round); overflow: hidden;
+}
+/* The Steam menu: rounded on its right, only as tall as its entries, centred (« Main Menu », « Main Menu Collapse »). */
+
+
+/* The in-game menu: its columns rounded on the left (« In-game Menu »). */
+
+/* Settings: the list of pages rounded on its right, the page given air (« Settings Page - Left », « Padding »). */
+
+
+
+/* The quick access rail: rounded on the left, only as tall as its tabs, each tab rounded (« Sidebar (left) only »,
+   « Sidebar Collapse », « QAM Sidebar Icons »). */
+:root .l4IWPS38dy4- {
+  border-top-left-radius: var(--nova-round); border-bottom-left-radius: var(--nova-round); overflow: hidden;
+  height: fit-content; margin: auto;
+}
+:root .TjZx2D7-FNc- { border-radius: var(--nova-round) !important; overflow: hidden; }
+
+/* ---------- Transparency, Shadows & More (Leozito): what Nova did not already paint ---------- */
+/* A game's logo, on its page and on the launch screen: a soft shadow keeps a light one readable on a light artwork, and a line
+   of the palette's text, as thin as a hair, draws the letters of a dark one (a light logo hides that line in itself). */
+
+/* The in-game menu and the controller column: ink instead of Steam's grey (the theme set black). */
+
+
+
+/* The quick access panel scrolls to its edges. */
+:root .rh1qtZZfYpM- { padding-top: 0; padding-bottom: 0; }
+
+/* ---------- Top Bar Padding (SuchMeme): profile and clock on the left, 20 px on the sides ---------- */
+:root #header { padding: 0 20px; }
+:root #header_profile { order: -3 !important; }
+:root .JB0I-4VGcik- { order: -2 !important; }
+
+/* ---------- Centered Game Text (SuchMeme): a library tile without artwork shows its title centred ---------- */
+
+
+/* ---------- Separator Eradicator (Leozito): no separators, except in context menus (Nova draws them there) ---------- */
+/* Settings pages. */
+
+/* In-game menu: no border between the columns, no line under the tabs. */
+
+:root .l4IWPS38dy4-::after { display: none; }
+/* Quick access: the line under each row, between notifications, above the offline friends, under the header. */
+:root .kwxrGJQL5-4-.-EO4FT59VAE-.CF7n8ePpMiI-::after,
+:root .kwxrGJQL5-4-.-EO4FT59VAE-.MYSrDGxxWHs-::after { display: none; }
+:root ._1kAI3Rhcm7A-:not(._37VVAHGVbCc-) > div + div::before { display: none; }
+:root .h7ZbQBsAv-E- .kJMfcnIo664-::before { display: none; }
+
+/* ---------- The rest of Round and of Transparency, Shadows & More, so that both themes can be turned off ----------
+   Without them, three screens would change: the round buttons of a game page would turn square, the quick access rail
+   would sit on a dark column the height of the screen, and a context menu's title would spread into a band across the
+   screen. Those three come first, then every other rule of theirs that touches the game page, library, dialogs,
+   settings, downloads, keyboard, context menus, achievements and media. Not taken over: Steam's own home, the community
+   and news pages, Round's blinking focus ring, the « OLED black » grounds (Nova paints ink), the CSS Loader store cards. */
+
+/* The three screens. */
+/* A game page: the round buttons next to Play (options, favourites), and Play's own container. */
+
+
+
+/* The quick access menu: no dark column behind the rail (the rail itself is ink, nova-qam.css). */
+:root .QC-urYkMmYw- { background: transparent; }
+:root .fWRX0yh9hj0-._7b1wTTNhYNc- { background: transparent !important; }
+/* A game page: « Dernière utilisation » and the play time keep their thin dark outline on a light artwork (« Last Played
+   Style: Stroke »). */
+
+/* The Steam menu: no shadow above its footer (« Main Menu Bottom Border »). */
+
+/* A context menu's title: a pill as wide as its words, centred, not a band. */
+:root .q3pFgCOI2yI- {
+  display: inline-block; width: max-content; margin-left: auto; margin-right: auto;
+  padding: 5.5px 7.5px 5px; overflow: visible !important;
+}
+/* Its rows: each one a rounded shape of its own, at the same distance of both sides of the card, whichever has the focus (the
+   first was round at the top, square at the bottom, and touched the right edge only). */
+:root .OFr-eEHnljA- { filter: none; padding: 0 6px; box-sizing: border-box; }
+:root .OFr-eEHnljA-:first-child .kn3J3BWkqGc- { height: 0; }
+:root .O19fZ13-A5w- { border-radius: var(--cx-radius-sm); }
+:root .contextMenuGameOptions { border-radius: 0 !important; }
+
+/* Library: every artwork, the filters, the banner of a jaquette, search results. */
+
+
+
+
+
+
+
+
+
+
+
+
+/* A game page: its sections, achievements, DLC, screenshots, activity, the « more » buttons. */
+
+
+
+
+
+
+
+
+
+
+/* Inviting a friend. */
+:root :where(.FriendPickerFriendList):is(*, .FriendPicker_SuggestedFriend.gpfocus .friend),
+:root :is(.FriendPicker_SuggestedFriend.gpfocus .friend),
+:root :where(.FriendPicker ._DialogInputContainer):is(*, .FriendPicker_SuggestedFriend.gpfocus .friend) { border-radius: var(--nova-round); }
+:root .SZjygYPGg9E- { box-shadow: none; }
+
+/* Media, guides, achievements pages. */
+/* Screenshots open in Steam's screenshot manager: its large picture gets Round's corners (the thumbnails have no class
+   of their own). */
+
+
+
+
+
+/* Downloads: the round buttons, each entry; the running download stays square under its artwork. */
+
+
+
+
+:root .N2UoUFy7B7M- { border-radius: var(--nova-round); overflow: hidden; }
+
+/* Dialogs and settings: the exit-game window, checkboxes, sliders, radios, controller layouts, product activation. */
+
+:root .DialogCheckbox_Container,
+:root .j2YrMR9hDME- { border-radius: var(--nova-round) !important; }
+:root .mHUNUyJB78w-,
+:root .RadioButton,
+:root .S-ML1xJ2g6g- { border-radius: var(--nova-round); }
+
+
+
+
+
+/* A field keeps Round's corners everywhere, but cuts what overflows them only in Steam's own settings pages (where Round
+   put it, « Settings Page - Right »). Elsewhere — a plugin's page, a field without padding around its button —
+   overflow: hidden would cut the focus ring drawn around the button. */
+:root .kwxrGJQL5-4-:not(.-EO4FT59VAE-).yEWiNUJm9rE-,
+:root .kwxrGJQL5-4-:not(.-EO4FT59VAE-).Lp7SIUigpfY- {
+  border-radius: var(--nova-round);
+}
+
+
+
+/* The on-screen keyboard: round keys, glyphs not cropped, labels centred on the action keys. */
+[class*="DefaultTheme"] :where(.XAg5S4OXHfs-):is(*, .DEMdL87-bnY- ._2fT2jXzC0nA-),
+[class*="DefaultTheme"] :is(.DEMdL87-bnY- ._2fT2jXzC0nA-) {
+  border-radius: var(--nova-round); overflow: hidden;
+}
+[class*="DefaultTheme"] .tbXym3vGPwE- { z-index: 999; }
+:root .SZvaCvazDBI- { height: 20px; transform: translateY(50%); bottom: 50%; }
+:root ._8Xe-3vN1R00-,
+:root .oVZO8OHOzcU-,
+:root .HOoZzXMhGFM-,
+:root .OdOHeN6pUSU-,
+:root .TRZyNDkdVG0-,
+:root ._7R-AfGxIuEM- { justify-content: center; }
+:root ._8Xe-3vN1R00- span,
+:root .oVZO8OHOzcU- span,
+:root .HOoZzXMhGFM- span,
+:root .OdOHeN6pUSU- span,
+:root .TRZyNDkdVG0- span,
+:root ._7R-AfGxIuEM- span { margin: 6px; }
+
+/* ==========================================================================================================================
+   Six more DeckThemes themes, rewritten with Nova's values. With them on, these rules change nothing; with them off, the
+   look stays the same. Not taken over, on purpose: Clean Game
+   Launch's capitals and its two entrances that blur and stretch the logo and the status, Clean Gameview's growth of the
+   artwork's height when a game starts, Volume Tweaker's sliding of a slider's fill — only transform and opacity move, never
+   a blur, never capitals by CSS. Main Menu Hide Tabs and QAM Hide Tabs are left to the user's own choice of tabs.
+   ========================================================================================================================== */
+
+/* ---------- Hide Menu Button (Leozito): the legend does not show the Steam button's « Menu », first of the row ---------- */
+:root div#Footer .Yxmu0m3ras8- > .LdHZSeIV2QE-:first-child { display: none !important; }
+
+/* ---------- Familyless Gameview (Leozito): no Steam Family row on a game's page ---------- */
+
+
+/* ---------- Avatar Customization Suite (Charmics), « Round Only »: the top bar's avatar round, no frame, no status bar ---------- */
+:root #header_profile { padding-right: 0; padding-left: 6px; }
+:root #header_profile .avatar { box-shadow: none; border-radius: 100%; }
+:root #header_profile ./**/avatarFrame { display: none; }
+:root #header_profile .avatarStatus { width: 0; }
+
+/* ---------- Clean Gameview (SuchMeme, Leozito): the artwork over the whole page, the play bar on it without a ground ---------- */
+/* « Cover », « Radial Gradient », « Lock Logo », « Fully Transparent », footer of 40 px: play bar 80 px + footer 40 px. */
+
+
+
+
+/* Heights are taken from the page's own scroll area (cqh), not from the window (vh): when something is shown above the
+   page (a plugin's panel, a banner), the page is shorter than the window and a 100vh artwork would push the play bar,
+   and its focused button, under the legend. The scroll area is stretched by its row, so sizing it as a container
+   changes nothing else; its width is pinned because a size container no longer takes its width from its content. */
+
+
+
+/* A dark edge around the artwork, the logo above it. Under the play bar, the ink itself: « Dernière utilisation » and the
+   play time are read on any artwork, a white one included; it is gone at the foot of the logo, whose colours are often dark. One layer, Steam's own. */
+
+/* The logo kept at the same place above the play bar, 120 px high at most. */
+
+
+/* ---------- Clean Game Launch (Niko, Leozito), « Remove Hero Filter »: a launch screen with the logo and the status only ---------- */
+
+
+
+/* The artwork stays at full strength while the page turns into the launch screen. */
+
+
+/* ---------- Volume Tweaker (Tripticon84): the volume bar at the top centre, 338 px, round, ink, no number ---------- */
+
+
+/* As the theme did, for every slider and every row icon of the window: the speaker light grey, the track's empty part a
+   light veil, the filled part in the accent (accent by default). */
+:root .-mv7APUvgY0-.p1s7AZ5q4Ao- svg { color: var(--cx-dim); }
+:root .bhfWNpXbH4Q- { --left-track-color: var(--cx-accent); }
+:root ._064mqllehJ0- { background-color: color-mix(in srgb, var(--cx-text) 10%, transparent); }
+
+/* ---------- Other plugins: Non-Steam Badges, Proton Pulse, HowLongToBeat ---------- */
+/* BC250 Nova — fixes for other plugins' look (Non-Steam Badges, Proton Pulse, HowLongToBeat). */
+
+/* Non-Steam Badges injects its stylesheet into Steam's shared context and copies it into the Big Picture window only when
+   that window is created. After Steam's JavaScript context restarts (a plugin reload, for instance), the window keeps
+   running without it: the badge falls into the page, 68 px high, and pushes « Jouer » under the bottom legend. The layout
+   rules it needs are kept here, since CSS Loader injects into that window every time.
+   (Its CSS-module classes are the plugin's own: a fallback the table does not know.) */
+[class*="Badge-module_detailsBadge__"] {
+  position: absolute; display: flex; z-index: 0; box-sizing: border-box; padding: 5px; padding-bottom: 0;
+  border-radius: 5px; color: white; pointer-events: none;
+}
+[class*="Badge-module_detailsBadge__"][class*="Badge-module_details-top-right__"] { top: 55px; right: 20px; align-items: center; }
+[class*="Badge-module_detailsBadge__"][class*="Badge-module_details-top-left__"] { flex-direction: row; gap: 5px; top: 45px; left: 20px; }
+/* The library grid draws a Non-Steam badge on every non-Steam game, each with a 10 px backdrop blur: a few dozen blurs
+   on one screen keep Steam's renderer busy while the library stands still. The badge keeps its place, text and colour,
+   on a solid background. */
+.nonsteam-badge {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: color-mix(in srgb, var(--cx-ink) 82%, transparent) !important;
+}
+
+/* Proton Pulse injects beside the Steam details root, directly into its outer scroll container. Keep its group below
+   the system bar and inside the viewport, including when a Non-Steam badge is already at the right.
+   Its wrapper is a plain .Panel on a Steam game's page and a .Panel.Focusable on a shortcut's page: both are matched, so
+   that the badge never hides under the system bar. A shortcut without a ProtonDB rating only gets Proton Pulse's
+   « Non-Steam » chip, which has no data-pp-game-badge and would sit at left: 1484 px, off the screen: it is found by
+   its title. */
+
+/* Two badges that say nothing from the sofa are hidden: Proton Pulse's grey « Non-Steam » chip (its fallback colour
+   rgb(58, 58, 58), used only when no store is known; Epic Games and GOG keep their own colours), and Non-Steam Badges'
+   generic plug (its « default » store icon, the only one drawn with a plug body at x 88, y 54). The Epic and GOG logos
+   stay. */
+
+/* When that chip is the group's only content, the group would stay focusable at 0 × 0 px and take the focus invisibly
+   between the top bar and Play: the whole group goes, and Steam's navigation skips it. */
+
+
+/* Proton Pulse's ProtonDB chip, in « Minimal » style, is a white square with an atom (its platinum colour, #e5e4e2,
+   written inline) at the top left of every game page. Here: an ink pill with an accent atom; the tier itself is on Proton
+   Pulse's page, which A opens. With the focus: the double focus ring. */
+
+
+
+/* HowLongToBeat's clean card: two rows of estimates keep the hero visible. Its original details button spans both columns. */
+
+/* 16 px labels (the minimum size on a full-screen page) need a wider card for « Histoire principale ». */
+
+
+
+
+
+/* « Voir les détails » in sentence case, like Steam's own buttons (the plugin writes 13 px capitals). */
+
+/* Labels in sentence case at 16 px (the plugin writes 10 px capitals), the times at 20 px. */
+
+
+
+/* Preserve the native action and focus. GameDeck changes the label to Install, so it gets a download glyph too. */
+
+
+
+/* Use Steam's shared hero scrim behind the labels. The focus still comes from Steam and Nova. */
+
+/* ---------- Steam's pages, top bar, bottom legend and Steam menu ---------- */
+/* BC250 Nova — Steam's own pages (game page, library, settings), the top bar, the bottom legend, the Steam menu.
+   Steam's own home has no rule here (a home plugin such as NovaHome carries its own colours). */
+
+/* The font: Fira Sans where it is installed, Steam's Motiva Sans otherwise. Steam's own font is
+   not redefined, so a system without Fira Sans keeps Motiva Sans. Set on each window's root (Big Picture, Steam menu,
+   quick access panel), which the text inherits, and on the controls that do not inherit their font. */
+:root body,
+:root .BasicUI,
+:root :where(button):is(*, .DialogButton),
+:root :where(input):is(*, .DialogButton),
+:root :where(select):is(*, .DialogButton),
+:root :where(textarea):is(*, .DialogButton),
+:root :is(.DialogButton) {
+  font-family: "Fira Sans", "Motiva Sans", Arial, sans-serif;
+}
+/* Steam names Motiva Sans again on some texts of its own, which then stood out beside the rest: the entries of the Steam
+   menu, the clock, a game page's button and facts, the tabs, the downloads, the lists of choices, the bottom legend, the
+   windows and the context menus. */
+:root .b2KPbm3TAf0-,
+:root .s041b-98ijs-,
+:root .q3pFgCOI2yI-,
+:root .lEqqqt0n--k-,
+:root .DialogContent,
+:root .DialogHeader,
+:root .DialogSubHeader,
+:root .DialogBodyText,
+:root .DialogLabel,
+:root .DialogControlsSectionHeader {
+  font-family: "Fira Sans", "Motiva Sans", Arial, sans-serif !important;
+}
+
+/* ---------- Steam's button legend at the bottom: a bar of ink, and a page whole down to it ---------- */
+/* What scrolls under the bar must not show through its labels: ink at 96 %, the same over its whole height. */
+:root ._7byyHZsSfW4- { background: color-mix(in srgb, var(--cx-ink) 96%, transparent) !important; }
+/* Steam blurs what is behind the bar by 100 px (read on the console, current client): under 96 % of ink, 4 % of that
+   blur shows, and the compositor computes it again at every frame something moves behind the bar. */
+:root ._7byyHZsSfW4- { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* A page that shows the title of its next row, or its last line, ends 8 px above the bar: the ink fades in over those 8 px
+   only, which softens the cut of a cover without dimming a word (it was 64 px, over the title that says there is more
+   below). It catches neither the controller nor the pointer. */
+:root ._7byyHZsSfW4-::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 8px; pointer-events: none;
+  background: linear-gradient(to top, color-mix(in srgb, var(--cx-ink) 96%, transparent) 0%, transparent 100%);
+}
+
+/* The legend is the only help on the buttons, on every screen; Steam writes it in 12 px capitals spaced 0.5 px on a
+   40 px bar. Here: sentence case at 16 px, no letter spacing, a 48 px bar, glyphs of 28 px that keep the colours of the
+   controller in use (Steam's own glyphs: an Xbox pad's four colours tell A from B).
+   Transparency, Shadows & More caps the bar at 40 px (« Fix Footer Heigh ») and draws a border on top: both undone. */
+:root ._7byyHZsSfW4- {
+  height: 48px !important; min-height: 48px !important; max-height: 48px !important; border-top: 0 !important;
+}
+:root ._7byyHZsSfW4- .s041b-98ijs- {
+  font-size: 16px !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 500 !important;
+}
+:root ._7byyHZsSfW4- .xq-Lll3Z1M8- {
+  width: 28px !important; height: 28px !important; min-width: 28px !important;
+}
+:root ._7byyHZsSfW4- .LdHZSeIV2QE- { align-items: center !important; }
+/* Steam measures the bar and writes its height on .BasicUI (--gamepadui-current-footer-height: 48 px with this rule,
+   0 in game); Steam's pages and the plugins that read it pad their bottom by it, so they follow without a rule here. Clean Gameview places a game page's logo with its own fixed copy of that height. */
+:root:root { --CGV-footer-height: 48px; }
+
+/* The name and the count on a collection's card: Steam writes them in capitals spaced 2 px; as they are named, like every title. */
+
+
+/* Keep Steam's transparent composition over a game. The full window is also composed while a toast is visible. */
+:root .Atj4xeM5i3U-:not(._2kIBJCadB2g-) { background: var(--cx-ink) !important; }
+/* Steam paints its own pages with a navy radial gradient (#060a0e to #0e141b) over that ink — the library and its
+   collections, the downloads, a page's dialog background, the search, the lock screen —, and a game's page with a
+   blue-grey one under its hero picture; both stayed under every palette. Those pages are on the palette's ink; Steam's
+   gradients are opaque, so is the ink (nothing shows through that showed before), and the hero picture, a child of the
+   game page's container, stays drawn over it. */
+
+:root .FlexGrowUniversalSearch { background: var(--cx-ink) !important; }
+/* In the library Steam forces its search open across the whole top bar, and with the focus (Up from a page's first row
+   lands there) it turns into a white field. Here it is a round ink button at the right of the bar, where Steam already
+   puts its search button on a game page; with the focus it opens into an ink field, light text, the double focus ring.
+   Kept, not removed: a large library needs the search. */
+
+
+/* « With the focus » without :has(.gpfocus), which would be re-tested at every focus move of the whole page: Steam gives
+   the DOM focus to the element it marks .gpfocus, and marks its Focusable ancestors .gpfocuswithin; the field container is
+   one of them. Either says it, and neither looks down the tree. */
+
+
+
+/* A search that holds words stays open when the focus goes down to the results: the words say what the list shows. The
+   :has() looks at the field alone, and only changes when its placeholder shows or goes. */
+
+
+/* Every state of the search: an ink field instead of the white one, the double focus ring with the focus. */
+
+
+
+
+
+
+
+/* The top bar. Transparency, Shadows & More paints it pure black, and Steam puts a 100 px backdrop blur behind it.
+   Here the bar follows Steam's own rule instead of guessing the page with a :has(). Steam writes
+   --gamepadui-header-background-opacity on the bar: 0 while the page is at its top, up to 1 as soon as it scrolls under
+   the bar (Settings, a game page, plugin pages), and paints its ground in the bar's ::before at that opacity. Nova keeps
+   that ::before, in ink and without the blur; the bar itself only fades from ink to nothing, so a game page's artwork is
+   not cut and the clock and the icons keep a dark ground. When a page's tabs stick under the
+   bar (IsUnderHeader), Steam sets the opacity back to 0 and draws the tabs' own ground from the top of the screen: that
+   ground is ink too (below). */
+:root .fWRX0yh9hj0-.FlexGrowUniversalSearch,
+:root .fWRX0yh9hj0- {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--cx-ink) 88%, transparent), transparent) !important;
+}
+:root .fWRX0yh9hj0-::before {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: var(--cx-ink) !important;
+}
+/* The ground of stuck tabs (a game page's « Activité », the library): Steam's black at 50 % over a 100 px blur, from the top
+   of the screen to under the tabs; ink without the blur, the same as the bar above it. */
+
+
+/* ---------- The game page's Play (or Install, Stop) button: an accent pill ---------- */
+
+
+
+/* Only the lift moves, for 120 ms times --cx-motion (« Animations réduites »: at once); the ring is there at once. */
+
+/* An accent ring around an accent pill would not show; an ink gap and a white ring do, with a slight lift. */
+
+/* While the focus is on another button of the row (GameDeck's options, the cog, the favourite), Play steps back to an accent
+   outline colour, so the button that really has the focus is the only full accent one. The row is a Focusable of Steam's,
+   marked .gpfocuswithin while the focus is in it, which avoids a :has(.gpfocus). */
+
+
+
+/* The round buttons of that row (the controller, the cog) take Steam's solid white disc in focus: here the focused one
+   is the row's only filled button, in the accent like « Jouer », while « Jouer » steps back. */
+
+
+
+/* ---------- Steam's dialog buttons (every confirmation, and plugins that use them): the same accent focus ---------- */
+:root .DialogButton.gpfocus {
+  background: var(--cx-accent) !important; color: var(--cx-on-accent) !important;
+  box-shadow: none !important;
+}
+:root .DialogButton.gpfocus svg { fill: currentColor; }
+
+/* ---------- The Steam menu's panel, both generations, and its in-game column: the raised ink at the top, the ink below ---------- */
+/* Opaque: the panel is a window of its own that gamescope lays over the Big Picture window, and even 2 % of a lit home
+   behind it would read as ghost text under the entries. */
+
+/* This generation's panel is only as tall as its entries, centred in its window: the page under it would show above and
+   below. The ink goes on the whole window of the menu, the panel inside it lets it through. */
+
+
+/* An entry longer than the menu's column would be cut without « … » (Steam's marquee only scrolls it while it has the
+   focus). The label wraps on a second line instead, the marquee stays still, and the entry grows with it (48 px for one
+   line, as in Steam). */
+
+
+
+
+
+
+/* One name per place, the same as the home's dock: Steam's store is « Magasin Steam » (« Steam Store »), so that it is
+   never read as one more shop among the console's places; Steam's page of captures (/media) is « Captures », never
+   « Médias » (« Media »), a word that belongs to the videos and live channels of MediaDeck. Steam's own entries are found
+   by their accessible name, which is in Steam's language: the French name gets the French place, the English one the
+   English place. « Store » and « Media » may be the words of other languages too: they are only replaced in the menu Steam
+   names in English (« Main Menu »), the other languages keep Steam's words. Only the label is replaced on screen; the
+   entry, its icon and what A does stay Steam's own. */
+:root [role="menuitem"][aria-label="Magasin"] .mD402PM9LNI-,
+:root [role="menuitem"][aria-label="Médias"] .mD402PM9LNI-,
+:root [role="menu"][aria-label="Main Menu"] [role="menuitem"][aria-label="Store"] .mD402PM9LNI-,
+:root [role="menu"][aria-label="Main Menu"] [role="menuitem"][aria-label="Media"] .mD402PM9LNI- { display: none !important; }
+
+/* ---------- Steam's focus in menus, panels and lists ---------- */
+/* BC250 Nova — Steam's focus in its menus, quick access panel, settings, toggles and lists: the accent, no glow. Taken from PS5
+   Dashboard's stylesheet (its white focus in the accent); these rules only name Steam's own elements.
+   The Steam menu exists in two generations (mainmenu_* and the newer xfZ18oWU_*): both are kept. */
+
+/* Tabs of a tabbed page (library, settings, game page…). */
+/* Steam writes them at 12 px in spaced capitals, small from the sofa. Sentence case at 16 px; the open tab in the accent,
+   underlined. */
+
+
+
+
+
+
+/* The Play button when it is both the green action button and the play button. */
+
+
+
+
+/* Slider handles (both generations of the slider). */
+:root ._1MCEBwX9aDk- { background: var(--cx-accent) !important; }
+
+/* Steam menu entries. */
+
+
+/* An icon drawn in lines (the plugins' entries: Catalog, consoles, rooms, videos) keeps its lines: filled, it was a black block. */
+
+
+/* Quick access panel tabs. */
+:root .TjZx2D7-FNc-.gpfocus::before {
+  background: var(--cx-accent);
+  box-shadow: none;
+}
+:root .TjZx2D7-FNc-.gpfocus,
+:root .TjZx2D7-FNc-.gpfocus svg,
+:root .TjZx2D7-FNc-.gpfocus * {
+  color: var(--cx-on-accent) !important;
+  fill: var(--cx-on-accent) !important;
+}
+
+/* Settings rows (Steam's and Decky's panels). */
+:root .kwxrGJQL5-4-.gpfocus {
+  box-shadow: inset 0 0 0 2px var(--cx-accent);
+}
+
+/* Buttons inside a quick access panel (Decky's plugins included). */
+:root .n-PUfsImslU- .DialogButton.gpfocus {
+  background: var(--cx-accent) !important;
+  color: var(--cx-on-accent) !important;
+  box-shadow: none !important;
+}
+:root .n-PUfsImslU- .DialogButton.gpfocus * {
+  color: var(--cx-on-accent) !important;
+  fill: var(--cx-on-accent) !important;
+}
+
+/* Context menus (≡ of a game, power menu, a friend's menu): the focused entry, whatever its kind. */
+:root .O19fZ13-A5w-.I9gEZvVo2Eg-,
+:root .O19fZ13-A5w-.gpfocus,
+:root .O19fZ13-A5w-.I9gEZvVo2Eg-.POMfRmARNdU-,
+:root .O19fZ13-A5w-.I9gEZvVo2Eg-.MgaegAYKrxw-,
+:root .O19fZ13-A5w-.I9gEZvVo2Eg-.XIMPVrkcMWM- {
+  background: var(--cx-accent) !important;
+  color: var(--cx-on-accent) !important;
+  box-shadow: none;
+  filter: none !important;
+}
+:root .O19fZ13-A5w-.I9gEZvVo2Eg- *,
+:root .O19fZ13-A5w-.gpfocus * {
+  color: var(--cx-on-accent) !important;
+  fill: var(--cx-on-accent) !important;
+}
+
+/* ---------- Focus ring ---------- */
+/* BC250 Nova — the focus ring of everything that is not a menu (library tiles, lists, game page), taken over from
+   « Focus Highlight Color » (FlanGrande, v1.2) in the palette's accent (that theme: hsla(165, 79%, 70%) and hsla(168, 64%, 42%)).
+   That theme, like Steam itself, makes the ring blink twenty times (1.2 s each, about 24 s) after every move of the
+   stick, which keeps Steam's interface at 60 frames per second all that time. Here the ring is steady and crisp: one short
+   appearance (0.16 s times --cx-motion, played once; none under « Animations réduites »), then nothing moves. */
+
+@keyframes nova-ring-in {
+  from { outline-color: color-mix(in srgb, var(--cx-accent) 0%, transparent); outline-offset: 5px; }
+  to   { outline-color: var(--cx-accent); outline-offset: 2px; }
+}
+
+/* Steam's focus ring, drawn over whatever has the focus outside the menus. */
+:root .bXqaBMkoZYQ- {
+  outline: 3px solid var(--cx-accent) !important;
+  outline-offset: 2px !important;
+  animation: nova-ring-in calc(160ms * var(--cx-motion, 1)) ease-out 1 !important; /* « Animations réduites »: at once */
+}
+
+/* Library and carousel tiles: a cover is a picture, whose colours the accent may meet. The ring made for pictures: ink
+   inside, the text's chalk outside. It is there at once: nothing to move, nothing to draw again. */
+
+
+/* Steam also lights a cover with its own picture, blurred 50 px and saturated, under the one that has the focus: a glow no
+   other page of the console has. The ring alone says where the focus is. */
+
+
+/* The cards of the library's collections: the same ring as the covers, at their rounded corners. Steam draws it in a layer of
+   the tab, as a square. */
+
+
+/* Event cards (game page, news). */
+
+/* ---------- Toggles, sliders and progress bars ---------- */
+/* BC250 Nova — toggles, sliders and progress bars, taken over from « Colored Toggles » (SuchMeme, Leozito; Machine
+   Ready TV, v1.8), set to « Mint » without its animated gradient. The colour is the palette's accent instead of the
+   theme's preset (hsla(150, 80%, 50%)). Progress is in the accent; buttons only take it when they have the focus. */
+
+/* A toggle that is on; a slider's filled track; the active notches of a notched slider. */
+:root .mF7P-GaWW84-::before { background: var(--cx-accent) !important; }
+:root .bhfWNpXbH4Q-::before { background: var(--cx-accent) !important; }
+:root ._8QUbXerP35s-.Bn3jk5M5rr0- { background: var(--cx-accent) !important; }
+
+/* The dot that marks the current page in the Steam menu (both generations). */
+
+
+/* « Friends playing » badge on a game page. */
+
+
+/* « New to library » banner on a tile. */
+
+
+/* Progress: a tile being installed, the top bar's download, the game page's download, achievements. */
+:root ._0ts4QogDehI- ._74yTpeleScY-,
+/* The bar of the game page's achievements is SingleAchievementProgressBar { background: var(--cx-accent) !important; } /* The game page's other action buttons (Install, Update, Stop…) when they have the focus. */ /* ---------- On-screen keyboard ---------- */ /* BC250 Nova — Steam's on-screen keyboard,
+taken over from « Gradient Keyboard » (Leozito, Machine Ready TV; set to « Dark »). Steam colours its keyboard with CSS variables on .DefaultTheme (the same approach as Customizable Keyboard v2.0.0),
+so almost nothing here depends on a hashed class. Injected with bigpicture.css into Big Picture,
+the Steam menu and the quick access panel: the keyboard opens in the window that asks for it,
+in game too. No shadow,
+no transition: the keyboard can be drawn over a game. Steam's own rule carries two classes (hash + .DefaultTheme): the variables are set !important to win. */ .DefaultTheme {
+  --background-color: transparent !important;
+
+  /* Plain keys */
+  --key-background-color: color-mix(in srgb, var(--cx-text) 6%, transparent) !important;
+  --key-color: var(--cx-text) !important;
+  --key-spacebar-background-color: color-mix(in srgb, var(--cx-text) 6%, transparent) !important;
+  --key-spacebar-color: var(--cx-text) !important;
+  --key-shift-label-color: var(--cx-dim) !important;
+  --key-emoji-color: var(--cx-text) !important;
+
+  /* Action keys */
+  --key-meta-background-color: color-mix(in srgb, var(--cx-text) 12%, transparent) !important;
+  --key-tab-background-color: color-mix(in srgb, var(--cx-text) 12%, transparent) !important;
+  --key-caps-background-color: color-mix(in srgb, var(--cx-text) 12%, transparent) !important;
+  --key-shift-background-color: color-mix(in srgb, var(--cx-text) 12%, transparent) !important;
+  --key-enter-background-color: color-mix(in srgb, var(--cx-text) 12%, transparent) !important;
+  --key-backspace-background-color: color-mix(in srgb, var(--cx-text) 12%, transparent) !important;
+  --key-spacer-background-color: color-mix(in srgb, var(--cx-text) 12%, transparent) !important;
+  --key-meta-color: var(--cx-text) !important;
+  --key-tab-color: var(--cx-text) !important;
+  --key-caps-color: var(--cx-text) !important;
+  --key-shift-color: var(--cx-text) !important;
+  --key-enter-color: var(--cx-text) !important;
+  --key-backspace-color: var(--cx-text) !important;
+
+  /* The focused key: accent, like every focus of the theme */
+  --key-focused-background-color: var(--cx-accent) !important;
+  --key-focused-color: var(--cx-on-accent) !important;
+  --key-focused-shift-label-color: var(--cx-on-accent) !important;
+  --key-focused-action-button-left-color: var(--cx-on-accent) !important;
+  --key-focused-action-button-right-color: var(--cx-on-accent) !important;
+  --key-emoji-focused-background-color: var(--cx-accent) !important;
+  --key-emoji-focused-color: var(--cx-on-accent) !important;
+  --key-emoji-category-highlight-background-color: color-mix(in srgb, var(--cx-accent) 18%, transparent) !important;
+
+  /* Pressed, held on, long-press popup */
+  --key-touched-background-color: color-mix(in srgb, var(--cx-accent) 55%, var(--cx-text)) !important;
+  --key-touched-color: var(--cx-on-accent) !important;
+  --key-toggleon-background-color: color-mix(in srgb, var(--cx-accent) 18%, transparent) !important;
+  --key-toggleon-color: var(--cx-accent) !important;
+  --key-toggleoneshot-color: var(--cx-accent) !important;
+  --key-extendedkey-background-color: color-mix(in srgb, var(--cx-raised) 94%, transparent) !important;
+  --key-extendedkey-color: var(--cx-text) !important;
+  --key-extendedkey-focused-background-color: var(--cx-accent) !important;
+  --key-extendedkey-focused-color: var(--cx-on-accent) !important;
+  --key-extendedkey-hover-background-color: var(--cx-accent) !important;
+  --key-extendedkey-hover-color: var(--cx-on-accent) !important;
+  --key-deadkeyactive-color: var(--cx-accent) !important;
+  --key-pointer-background-color: var(--cx-accent) !important;
+}
+
+/* The keyboard's panel: night ink with a hairline on top. */
+:root .cpMYQEmzrwE- {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cx-raised) 97%, transparent), color-mix(in srgb, var(--cx-ink) 98%, transparent)) !important;
+  border-top: 1px solid var(--cx-line);
+}
+
+/* A pressed key: Steam paints it its own blue whatever the variables say. */
+.DefaultTheme .XAg5S4OXHfs-.tbXym3vGPwE- {
+  background: var(--key-touched-background-color) !important;
+  color: var(--key-touched-color) !important;
+}
+
+/* ---------- Glass, dialogs, context menus and power menu ---------- */
+/* BC250 Nova — Steam's glass, windows, context menus and power menu.
+   Takes over « Better Blur » (the_bukkit, v1.1) set to « Off / 0.0 », which puts blur(0px) on Steam's glass and on the
+   veil behind dialogs. Here it is none: blur(0px) still asks the compositor for a backdrop pass, none does not. */
+
+/* Steam's glass (behind menus and panels): no blur, transparent, as Better Blur set it. */
+
+
+/* With the Steam menu or the quick access menu open on a Steam page, the page behind would stay in full light: its
+   texts would run under the menu's entries, and nothing would say which surface has the focus (without the theme, Steam
+   darkens and blurs it). Steam shows its glass pane in the Big Picture window exactly then (backgroundglass_Visible): Nova lays
+   an ink veil on it, at 56 %, without a blur, so without the cost of one (a flat layer gamescope composes anyway). Over a
+   game Steam shows no glass, so no veil: the game is not darkened behind the quick access menu. With the option « Menu
+   translucide », its 8 px blur comes on top of the veil (nova-qam-glass.css). */
+
+
+/* The veil behind a dialog: no blur, an ink veil so the window reads from the sofa. */
+:root .AA-N6ZOc1so- .ModalOverlayBackground,
+:root .ModalOverlayBackground {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: color-mix(in srgb, var(--cx-ink) 72%, transparent) !important;
+}
+
+/* The window itself (confirmations, properties, context menus): night ink, a hairline. */
+:root ._4UYxIKgcQq4- > .lEqqqt0n--k- {
+  background: var(--cx-raised) !important;
+  box-shadow: inset 0 0 0 1px var(--cx-line) !important;
+}
+:root .DialogBodyText { color: color-mix(in srgb, var(--cx-text) 84%, transparent); }
+:root .DialogHeader { color: var(--cx-text); }
+
+/* The library's filters (X in the library): a window of its own, which Steam draws in night blue with grey-blue groups and a
+   pure white line in focus. The console's ink and surfaces, and the accent on the line in focus, as in any list. */
+
+
+
+
+
+
+/* A group in focus: Steam lays its focus ring over the window as a frame of its own, which copies no corners from the group
+   (square around a round group). In this window only the groups carry that ring (a line in focus is filled instead): the
+   ring takes the groups' corners. */
+
+/* The choice made: a chalk dot in an ink ring, read on the surface and on the accent alike. */
+
+
+
+/* Context menus (≡ of a game, power menu, a friend's menu). Their title was a pill over a 50 px blur
+   (Transparency, Shadows & More, « Context Menu Background: OLED Black »): the same pill, on ink. */
+:root .q3pFgCOI2yI- {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--cx-raised) !important;
+  color: var(--cx-dim);
+  border-radius: 999px;
+}
+:root .O19fZ13-A5w-:not(.I9gEZvVo2Eg-):not(.gpfocus):not(.POMfRmARNdU-) {
+  background: transparent !important;
+  color: color-mix(in srgb, var(--cx-text) 78%, transparent) !important;
+  filter: none !important;
+}
+/* A destructive entry (« Désinstaller… ») keeps the error red while it does not have the focus; with the focus it takes
+   the accent like the others. */
+:root .O19fZ13-A5w-.POMfRmARNdU-:not(.I9gEZvVo2Eg-):not(.gpfocus) {
+  background: transparent !important;
+  color: var(--cx-error) !important;
+  filter: none !important;
+}
+/* The separators were a 10 % line, invisible from the sofa; the menu itself is an ink card with a hairline. */
+/* Separator Eradicator, when it is on, hides them with display: none; Nova's separators win here, in context menus only
+   (its other removals are taken over earlier in this file). */
+:root .kn3J3BWkqGc- {
+  display: block !important;
+  background: color-mix(in srgb, var(--cx-text) 24%, transparent) !important; height: 1px !important; margin: 6px 16px !important;
+}
+:root .MTKb4J7AMgY- {
+  background: var(--cx-raised) !important; border-radius: 14px !important;
+  box-shadow: inset 0 0 0 1px var(--cx-line) !important;
+}
+
+/* Power menu: its full-screen windows (suspend, resume, « shutting down in… ») in night ink instead of Steam's blue-black.
+   The fade to black stays black. */
+
+/* ---------- Downloads and achievements ---------- */
+/* BC250 Nova — Downloads and Achievements: Nova's colours only. The layout fixes stay with the specialised themes
+   (Better Download Page, Achievements Header Fix), to try separately. */
+
+/* ---------- Downloads ---------- */
+/* The graph: download bars and the disk line in the accent, upload in light accent (Steam: blue and green). */
+
+
+
+
+/* Behind the graph, Steam lays a night blue over the artwork of the game being downloaded, and a night blue band when nothing
+   downloads: the console's ink over the artwork, and no band. */
+
+
+
+
+
+
+/* The queue: the bar of the item being downloaded, its state line, and its buttons when they have the focus
+   (Colored Toggles painted every button of the page; Nova keeps accent for the focus). */
+/* The item being downloaded is the one in the active section (Section.Active); a state in error (Error, Steam's red)
+   keeps its red. */
+
+
+
+
+/* The page's small print at the 16 px minimum: Steam writes sizes, dates, states and the automatic updates line at 10
+   to 12 px in capitals with letter spacing (« DEMAIN 3:24 », « MISES À JOUR AUTOMATIQUES ACTIVÉES »). 16 px, sentence
+   case, no spacing. Plugin entries that reuse ProgressDetails for their state line get the same size, on one line,
+   ended by « … » if it runs out of room. */
+
+
+
+/* ---------- Achievements (game page tab, and the in-game overlay) ---------- */
+/* An achievement with a progress (« 12 / 50 ») fills its row from the left, behind the text: a soft accent, the text stays
+   readable (Steam: a faint grey). */
+
+/* ---------- SkullKey ---------- */
+/* ==========================================================================================================
+   BC250 Nova — SkullKey (Necrosiak, 1.23.x): its full page (the « Vos jeux ailleurs » view); its quick access panel and
+   its store page at the end of this file.
+   SkullKey draws its full page (ExpandedFrame: .necro-expanded, its side .necro-expanded-side, its sections
+   .necro-expanded-sections, its body .necro-expanded-body; the kit .sk-ui / .sk-wide / .sk-card / .sk-text) with inline
+   styles: an indigo focus halo (0 0 0 2px #fff + a #5865f2 glow, scale 1.02), texts of 11 to 15 px, a dark block of
+   sections inside its own frame. Nova only brings what every page of the theme has, and nothing else:
+     - focus: a line of the side menu takes the accent's fill, ink words; a button of the body takes the double ring
+       (ink inside, accent outside), never the white halo nor the indigo glow, never a growth that shifts the layout;
+     - the section in place: lighter ground, accent words, an accent edge — never the store's own colour;
+     - texts: 16 px at least, the kit's own sizes raised through its variables (--sk-fs, --sk-fs2);
+     - one frame: Nova's ink, the block of sections without its own box inside the frame;
+     - the « B » printed beside « Fermer » is hidden: the legend says B.
+   Kept as SkullKey draws them: the stores' icons, its texts, its order, its « Fermer » line. Only SkullKey's own classes
+   are used, so nothing outside its page can match; inline styles are reached by attribute ([style*='…'], single quotes:
+   CSS Loader leaves them alone). Without SkullKey nothing matches.
+   ========================================================================================================== */
+
+/* One frame: Nova's ink, Nova's radius; the block of sections loses its own box (the frame in the frame). */
+:root .necro-expanded.necro-expanded {
+  background: var(--cx-ink) !important;
+  border-radius: var(--cx-radius, 14px) !important;
+  color: var(--cx-text) !important;
+}
+:root .necro-expanded-sections.necro-expanded-sections {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+/* Texts: 16 px at least. The kit's variables first (the wide page sets 15 and 12.5 px), then the inline sizes. */
+:root .necro-expanded .sk-ui.sk-ui,
+:root .necro-expanded .sk-wide.sk-wide { --sk-fs: 18px; --sk-fs2: 16px; }
+:root .necro-expanded [style*='font-size: 10px'],
+:root .necro-expanded [style*='font-size: 11px'],
+:root .necro-expanded [style*='font-size: 12px'],
+:root .necro-expanded [style*='font-size: 12.5px'],
+:root .necro-expanded [style*='font-size: 13px'],
+:root .necro-expanded [style*='font-size: 14px'],
+:root .necro-expanded [style*='font-size: 15px'] {
+  font-size: 16px !important;
+}
+:root .necro-expanded [style*='font-size: 0.75em'],
+:root .necro-expanded [style*='font-size: 0.85em'] { font-size: 1em !important; }
+/* Steam's own labels inside its cards (DialogLabel: 13 px in Steam's sheet, « Connecté : … » on a store's page). */
+:root .necro-expanded .DialogLabel,
+:root .necro-expanded .DialogBodyText { font-size: 16px !important; }
+:root .necro-expanded-side .DialogButton { font-size: 18px !important; min-height: 44px !important; }
+/* Steam gives the button a 20 px line; SkullKey's label hides its overflow, so at 18 px the descenders would be cut by
+   2 px. A 24 px line: 10 + 24 + 10 = the 44 px of the row. */
+:root .necro-expanded-side .DialogButton,
+:root .necro-expanded-side .DialogButton > span { line-height: 24px !important; }
+:root .necro-expanded .sk-text input.DialogTextInputBase { font-size: 18px !important; }
+
+/* The « B » printed beside « Fermer » (the last line of the side): the legend already says it. */
+:root .necro-expanded-side > div:last-child .DialogButton > span + span { display: none !important; }
+
+/* No white halo, no indigo glow, no growth, no fade: Nova's focus only, filled at once as in Steam's Settings (a fade of
+   colours repaints the button at every frame, and did not follow « Animations réduites »). */
+:root .necro-expanded .DialogButton,
+:root .sk-ui .DialogButton {
+  transform: none !important;
+  transition: none !important;
+}
+:root .necro-expanded .DialogButton:not(.gpfocus),
+:root .sk-ui .DialogButton:not(.gpfocus) { box-shadow: none !important; }
+
+/* A line of the side menu: the accent's fill, ink words and icon. */
+:root .necro-expanded-side .DialogButton.gpfocus {
+  background: var(--cx-accent) !important;
+  color: var(--cx-on-accent) !important;
+  box-shadow: none !important;
+}
+:root .necro-expanded-side .DialogButton.gpfocus * { color: var(--cx-on-accent) !important; }
+/* The section in place (cxOn): lighter ground, accent words, an accent edge, whatever the store's colour. */
+:root .necro-expanded-side .DialogButton[aria-current='page']:not(.gpfocus) {
+  background: var(--cx-surface-focus) !important;
+  color: var(--cx-accent) !important;
+  box-shadow: inset 3px 0 0 var(--cx-accent) !important;
+}
+:root .necro-expanded-side .DialogButton[aria-current='page']:not(.gpfocus) * { color: var(--cx-accent) !important; }
+:root .necro-expanded-side .DialogButton:not([aria-current='page']):not(.gpfocus) { background: transparent !important; }
+
+/* An object of the body, and every button of SkullKey's panel in the quick access menu: the double ring. */
+:root .necro-expanded-body .DialogButton.gpfocus,
+:root .sk-ui .DialogButton.gpfocus {
+  box-shadow: 0 0 0 3px var(--cx-ink), 0 0 0 5px var(--cx-accent) !important;
+}
+/* A button drawn « active » in SkullKey's indigo (its accent, #5865f2): the accent of the console. */
+/* At rest it steps back to the softened accent (the only accent fill of a screen is the focus), accent words; filled, the
+   quick access panel would show two accent fills. Not the side menu: its lines are drawn by the rules above (the section in place is filled in its store's colour, the
+   indigo for « Téléchargements », and keeps the accent's fill when it has the focus). */
+:root .necro-expanded-body .DialogButton[style*='background: rgb(88, 101, 242)']:not(.gpfocus),
+:root .sk-ui .DialogButton[style*='background: rgb(88, 101, 242)']:not(.gpfocus),
+:root .content-tabs-container .DialogButton[style*='background: rgb(88, 101, 242)']:not(.gpfocus) {
+  background: var(--cx-surface-focus) !important;
+  border-color: transparent !important;
+  color: var(--cx-accent) !important;
+}
+:root .necro-expanded-body .DialogButton[style*='background: rgb(88, 101, 242)']:not(.gpfocus) *,
+:root .sk-ui .DialogButton[style*='background: rgb(88, 101, 242)']:not(.gpfocus) *,
+:root .content-tabs-container .DialogButton[style*='background: rgb(88, 101, 242)']:not(.gpfocus) * { color: var(--cx-accent) !important; }
+:root .necro-expanded-body .DialogButton[style*='background: rgb(88, 101, 242)'].gpfocus,
+:root .sk-ui .DialogButton[style*='background: rgb(88, 101, 242)'].gpfocus,
+:root .content-tabs-container .DialogButton[style*='background: rgb(88, 101, 242)'].gpfocus {
+  background: var(--cx-surface-focus) !important;
+  border-color: transparent !important;
+  color: var(--cx-text) !important;
+}
+:root .sk-text input.DialogTextInputBase:focus { border-color: var(--cx-accent) !important; }
+/* SkullKey's own icon tile in its accent (#8b96ff, not a store's colour): the theme's accent. The stores' tiles keep theirs. */
+/* The panel's section tiles too (« Boutiques de jeux », « Plugin »: SkullKey's default tile colour). */
+:root .necro-expanded [style*='color: rgb(139, 150, 255)'],
+:root .sk-ui [style*='color: rgb(139, 150, 255)'] {
+  color: var(--cx-accent) !important;
+  background: color-mix(in srgb, var(--cx-accent) 18%, transparent) !important;
+}
+
+/* ==========================================================================================================
+   The quick access panel and the store page (SkullKey draws texts of 11 to 15 px, two accent fills, a square ring on the
+   covers, « CONNECTÉ : » in capitals, a 1 px search field edge).
+   The panel is SkullKey's kit (.sk-ui) inside Decky's tab (#quickaccess_content_999); the store page, reached from the
+   panel's lines, is its .content-tabs-container (the same page sits in the expanded view's body).
+   ========================================================================================================== */
+
+/* Texts: 16 px at least everywhere SkullKey draws, the panel included (its kit's variables, then the inline sizes). */
+:root .sk-ui.sk-ui { --sk-fs: 16px; --sk-fs2: 16px; }   /* the expanded view keeps its 18 px (above) */
+:root .sk-ui [style*='font-size: 10px'],
+:root .sk-ui [style*='font-size: 11px'],
+:root .sk-ui [style*='font-size: 12px'],
+:root .sk-ui [style*='font-size: 12.5px'],
+:root .sk-ui [style*='font-size: 13px'],
+:root .sk-ui [style*='font-size: 14px'],
+:root .sk-ui [style*='font-size: 15px'],
+:root .content-tabs-container [style*='font-size: 10px'],
+:root .content-tabs-container [style*='font-size: 11px'],
+:root .content-tabs-container [style*='font-size: 12px'],
+:root .content-tabs-container [style*='font-size: 12.5px'],
+:root .content-tabs-container [style*='font-size: 13px'],
+:root .content-tabs-container [style*='font-size: 14px'],
+:root .content-tabs-container [style*='font-size: 15px'] {
+  font-size: 16px !important;
+}
+:root .sk-ui [style*='font-size: 0.75em'],
+:root .sk-ui [style*='font-size: 0.85em'],
+:root .content-tabs-container [style*='font-size: 0.75em'],
+:root .content-tabs-container [style*='font-size: 0.85em'] { font-size: 1em !important; }
+:root .content-tabs-container .DialogLabel,
+:root .content-tabs-container .DialogBodyText { font-size: 16px !important; }
+
+/* Never capitals by CSS: Steam's DialogLabel writes « CONNECTÉ : » and the account in capitals; the « installed »
+   separator of the store page is uppercase inline. Words as SkullKey wrote them. */
+:root .necro-expanded .DialogLabel,
+:root .sk-ui .DialogLabel,
+:root .content-tabs-container .DialogLabel,
+:root .necro-expanded .DialogLabel *,
+:root .sk-ui .DialogLabel *,
+:root .content-tabs-container .DialogLabel * { text-transform: none !important; letter-spacing: 0 !important; }
+:root .necro-expanded [style*='text-transform: uppercase'],
+:root .sk-ui [style*='text-transform: uppercase'],
+:root .content-tabs-container [style*='text-transform: uppercase'] { text-transform: none !important; letter-spacing: 0 !important; }
+
+/* The quick access panel: Nova's focus of every panel button (accent fill, ink words, no glow), no ring around it
+   (a double ring would draw a second, larger outline around the fill). One accent fill on the screen, the focused one. */
+:root #quickaccess_content_999 .sk-ui .DialogButton.gpfocus {
+  background: var(--cx-accent) !important;
+  border-color: var(--cx-accent) !important;
+  color: var(--cx-on-accent) !important;
+  box-shadow: none !important;
+}
+:root #quickaccess_content_999 .sk-ui .DialogButton.gpfocus * { color: var(--cx-on-accent) !important; }
+/* The download bar of its header and a switch that is on: the theme's accent, not SkullKey's indigo. */
+:root .necro-expanded div[style*='background: rgb(88, 101, 242)']:not(.DialogButton),
+:root .sk-ui div[style*='background: rgb(88, 101, 242)']:not(.DialogButton),
+:root .content-tabs-container div[style*='background: rgb(88, 101, 242)']:not(.DialogButton) { background: var(--cx-accent) !important; }
+:root .necro-expanded [role='switch'] rect[fill='#5865f2'],
+:root .sk-ui [role='switch'] rect[fill='#5865f2'],
+:root .content-tabs-container [role='switch'] rect[fill='#5865f2'] { fill: var(--cx-accent) !important; }
+
+/* Covers: the double ring, ink then accent, around the cover's own rounded corners, like every tile of the theme;
+   Steam's ring (Nova's 3 px outline) was square around a rounded picture. SkullKey's coloured glow behind a focused
+   cover (the same picture blurred 50 px and saturated) is a halo of another colour, and a blur: not drawn. */
+:root .necro-expanded .bXqaBMkoZYQ-,
+:root .content-tabs-container .bXqaBMkoZYQ- {
+  outline: none !important;
+  animation: none !important;
+  border-radius: var(--nova-round) !important;
+  box-shadow: 0 0 0 3px var(--cx-ink), 0 0 0 6px var(--cx-accent) !important;
+}
+:root .necro-expanded img[style*='blur(50px)'],
+:root .content-tabs-container img[style*='blur(50px)'] { display: none !important; }
+
+/* The search field: an edge that can be seen on the ink (SkullKey: white at 10 %), accent with the focus. */
+:root .necro-expanded .sk-text input.DialogTextInputBase,
+:root .sk-ui .sk-text input.DialogTextInputBase,
+:root .content-tabs-container .sk-text input.DialogTextInputBase {
+  border: 1px solid color-mix(in srgb, var(--cx-text) 34%, transparent) !important;
+}
+:root .necro-expanded .sk-text input.DialogTextInputBase:focus,
+:root .necro-expanded .sk-text .gpfocus input.DialogTextInputBase,
+:root .necro-expanded .sk-text input.DialogTextInputBase.gpfocus,
+:root .sk-ui .sk-text input.DialogTextInputBase:focus,
+:root .sk-ui .sk-text .gpfocus input.DialogTextInputBase,
+:root .sk-ui .sk-text input.DialogTextInputBase.gpfocus,
+:root .content-tabs-container .sk-text input.DialogTextInputBase:focus,
+:root .content-tabs-container .sk-text .gpfocus input.DialogTextInputBase,
+:root .content-tabs-container .sk-text input.DialogTextInputBase.gpfocus {
+  border-color: var(--cx-accent) !important;
+  box-shadow: 0 0 0 1px var(--cx-accent) !important;
+}

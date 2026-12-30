@@ -1,0 +1,141 @@
+/* BC250 Nova 3.1.0 — nova-friends.css: friends and chat.
+   Every Steam class is written as a class, under the name the current client gives it, which CSS Loader
+   translates after a Steam update; an empty comment after the dot marks a name it must leave as it is. */
+
+/* BC250 Nova — Friends and chat: the full page, the quick access panel's Friends tab, and both over a game.
+   Injected into Big Picture, the Steam menu and the quick access panel, like bigpicture.css.
+   Steam's friends list and chat come from the desktop client's « FriendsUI »: their classes are plain and have not moved
+   for years (.friend, .ingame, .online, .avatarStatus…).
+   Three of them (.avatarFrame, .playerName, .richPresenceLabel) are also aliases in DeckThemes' table, which CSS Loader
+   would rewrite into an unrelated hashed class: the build writes them in a form it leaves alone.
+   Static CSS only: no blur, no animation. In game it costs nothing while the overlay is closed. No friend's name, avatar
+   or picture is changed or hidden: only frames, colours and the focus. */
+
+/* ---------- The page: night ink behind the list and the chats ---------- */
+:root .do-bKYpa7EY- { background: color-mix(in srgb, var(--cx-ink) 97%, transparent); }
+.GamepadMode.friendlist,
+.GamepadMode .friendlist { background: transparent; }
+
+/* ---------- Group titles (« In game », « Online », per game when Steam groups friends by game) ---------- */
+.GamepadMode .friendsListSectionTitle,
+.GamepadMode .friendGroup .groupName {
+  background: transparent !important;
+  color: var(--cx-dim) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- A friend: round avatar without the decorative frame, a status dot instead of the bar ---------- */
+.GamepadMode .friend ./**/avatarFrame { display: none !important; }
+.GamepadMode .friend .avatarHolder .avatar { border-radius: 50%; }
+.GamepadMode .friend .avatarHolder .avatarStatus {
+  width: 10px; height: 10px; border-radius: 50%;
+  top: auto; bottom: 0; left: auto; right: 0;
+  box-shadow: 0 0 0 2px var(--cx-ink);
+}
+.GamepadMode .friend.ingame .avatarStatus { background: var(--cx-accent) !important; }
+.GamepadMode .friend.online:not(.ingame) .avatarStatus { background: #7fb6e8 !important; }
+.GamepadMode .friend.awayOrSnooze .avatarStatus { background: #8a97a6 !important; }
+.GamepadMode .friend.offline .avatarStatus { background: rgba(138, 151, 166, 0.45) !important; }
+
+/* Names and presence: in game in the accent, online in light blue-grey, away dimmed. */
+.GamepadMode .friend.ingame ./**/playerName,
+.GamepadMode .friend.ingame ./**/richPresenceLabel { color: var(--cx-accent) !important; }
+.GamepadMode .friend.online:not(.ingame) ./**/playerName { color: #cfe3f5 !important; }
+.GamepadMode .friend.awayOrSnooze ./**/playerName,
+.GamepadMode .friend.offline ./**/playerName { color: var(--cx-dim) !important; }
+
+/* The friend that has the focus: soft accent and an accent edge, like the console's other lists. */
+.GamepadMode .friend.gpfocus,
+.GamepadMode .quickAccessFriend.gpfocus {
+  background: color-mix(in srgb, var(--cx-accent) 18%, transparent) !important;
+  outline: 2px solid var(--cx-accent);
+  outline-offset: -2px;
+  box-shadow: none !important;
+}
+.GamepadMode .friend.gpfocus ./**/playerName,
+.GamepadMode .friend.gpfocus ./**/richPresenceLabel { color: var(--cx-text) !important; }
+
+/* ---------- Recent chats and chat tabs ---------- */
+:root .W-2Wg0muHc0- { border-top-color: var(--cx-line) !important; }
+:root .W-2Wg0muHc0-.gpfocus {
+  background: color-mix(in srgb, var(--cx-accent) 18%, transparent) !important;
+  box-shadow: inset 3px 0 0 var(--cx-accent) !important;
+}
+:root .CKeTo7GUttw-.vkipGY2XbEk- { background-color: color-mix(in srgb, var(--cx-raised) 94%, transparent) !important; box-shadow: inset 0 -2px 0 var(--cx-accent); }
+:root .CKeTo7GUttw-.gpfocus { background-color: var(--cx-accent) !important; color: var(--cx-on-accent) !important; }
+:root .CKeTo7GUttw-.gpfocus * { color: var(--cx-on-accent) !important; }
+
+/* ---------- The chat: readable from the sofa, an ink field to write in ---------- */
+.GamepadMode .chatWindow .msgText { font-size: 1.05em; line-height: 1.45; }
+.GamepadMode .FriendChatHeaderSteamDeck { background: var(--cx-raised) !important; box-shadow: inset 0 -1px 0 var(--cx-line) !important; }
+:root .FcUxYTJ41iw- {
+  background: color-mix(in srgb, var(--cx-raised) 94%, transparent) !important;
+  color: var(--cx-text) !important;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--cx-line) !important;
+}
+:root .FcUxYTJ41iw-:focus { box-shadow: inset 0 0 0 2px var(--cx-accent) !important; }
+
+/* ---------- Invitations (game, group) in the chat ---------- */
+.GamepadMode .ChatMessageInvite,
+.GamepadMode .PendingGameInvite {
+  background: color-mix(in srgb, var(--cx-ink) 74%, transparent) !important;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--cx-line) !important;
+}
+
+/* Contacts in the Quick Access menu: the name and the presence do not carry `playerName` / `richPresenceLabel`; the row
+   is `.friend` > `.labelHolder` > [name line, presence lines]. Steam gives each row a fixed 38 px height, in which a
+   friend in game (name, game, detail) would overlap: the rows grow with their text. */
+.GamepadMode .friend { height: auto !important; min-height: 54px; padding: 7px 12px !important; box-sizing: border-box; border-radius: 12px; }
+.GamepadMode .friend .labelHolder { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; }
+.GamepadMode .friend .labelHolder > div { line-height: 1.3 !important; }
+.GamepadMode .friend .labelHolder > div:first-child > div:first-child { color: var(--cx-text) !important; font-weight: 600; }
+.GamepadMode .friend .labelHolder > div:first-child > span { color: var(--cx-dim) !important; }
+.GamepadMode .friend .labelHolder > div:not(:first-child),
+.GamepadMode .friend .labelHolder > div:not(:first-child) * { font-size: 15px !important; line-height: 1.3 !important; }
+/* 15 px instead of Steam's 13, and a presence line wraps instead of being cut (« Dernière connexion : il y a 1 jour et… »). */
+.GamepadMode .friend .labelHolder > div:not(:first-child),
+.GamepadMode .friend .labelHolder > div:not(:first-child) * { white-space: normal !important; overflow-wrap: anywhere; text-overflow: clip !important; }
+.GamepadMode .friend.ingame .labelHolder > div:not(:first-child) > :first-child { color: var(--cx-accent) !important; }
+.GamepadMode .friend.ingame .labelHolder > div:not(:first-child) > :not(:first-child) { color: var(--cx-dim) !important; }
+.GamepadMode .friend.online:not(.ingame):not(.awayOrSnooze) .labelHolder > div:not(:first-child) * { color: #9ec7ea !important; }
+.GamepadMode .friend.awayOrSnooze .labelHolder > div:not(:first-child) * { color: var(--cx-dim) !important; }
+.GamepadMode .friend.offline .labelHolder > div:first-child > div:first-child { color: var(--cx-dim) !important; font-weight: 500; }
+/* An offline friend's presence line (« Dernière connexion : il y a 2 jours ») in the dim text, 6.6:1 at least on the ink:
+   at 42 % of the text it was 3.6:1, unreadable at 15 px from the sofa. */
+.GamepadMode .friend.offline .labelHolder > div:not(:first-child) * { color: var(--cx-dim) !important; }
+.GamepadMode .friend.gpfocus .labelHolder > div:first-child > div:first-child { color: var(--cx-text) !important; }
+
+/* Steam pulls the Contacts tab up by 14 px (`.tab_Friends { margin-top: -14px }`), which cuts its title « Contacts » and
+   the row of LB/RB icons at the top of the Quick Access menu. The top section gives the room back. */
+.GamepadMode .FriendsListSteamDeckTopSection { padding-top: 18px !important; }
+.GamepadMode .FriendsListSteamDeckTopSection .TabPanelHeader { line-height: 1.25; }
+
+/* The quick access menu's Friends tab: Steam's small labels (12 to 14 px) at 15 px like the rest of the menu,
+   in sentence case and without letter spacing. A group's title and count (« Counter-Strike (2) »), the « playing with »
+   line under a group, the number of invitations, a recent chat's date (« ven. 11 déc. », in capitals in Steam), and the
+   empty chat area's sentence (« Sélectionnez un contact… », in capitals in Steam). */
+.tab_Friends .groupName,
+.tab_Friends .groupCount,
+.tab_Friends .PendingInviteCount,
+.tab_Friends .SteamPlayerGroupFooterLabel,
+.tab_Friends .emptyChatDialogs,
+.tab_Friends .-hP87MF7jxs- {
+  font-size: 15px !important;
+  line-height: 1.3 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+/* A presence line that wraps would keep Steam's fixed 20 px height and hide its second and third lines without « … ».
+   The line grows, up to two lines, then ends with « … ». */
+.GamepadMode .friend .labelHolder > div:not(:first-child) > * {
+  height: auto !important;
+  max-height: none !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden !important;
+}

@@ -1,0 +1,22 @@
+/* BC250 Nova 3.1.0 — nova-palette-veillee.css: option « Palette », the preset
+   « veillee » of the palettes' table. Custom properties only; :root three times wins over the default
+   palette (:root twice) and gives way to a console plugin's own look (:root four times). */
+:root:root:root {
+  --cx-ink: #12100d;
+  --cx-raised: #1f1c18;
+  --cx-surface: rgba(243,236,224,0.06);
+  --cx-surface-focus: #34291a;
+  --cx-line: rgba(243,236,224,0.1);
+  --cx-text: #f3ece0;
+  --cx-dim: #a6a198;
+  --cx-accent: #e6ad5c;
+  --cx-on-accent: #12100d;
+  --cx-place: #e6ad5c;
+  --cx-ok: #a7bb8c;
+  --cx-warn: #d9b25f;
+  --cx-error: #ec6f78;
+  --cx-live: #b8372f;
+  --cx-on-live: #ffffff;
+  --cx-ring: 0 0 0 3px #12100d, 0 0 0 5px #e6ad5c;
+  --cx-ring-art: 0 0 0 3px #12100d, 0 0 0 5px #f3ece0;
+}
